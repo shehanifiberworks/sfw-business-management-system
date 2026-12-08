@@ -3,8 +3,11 @@
   'use strict';
   const KEY='sfw_desktop_a4_zoom_v59';
   const clamp=n=>Math.max(50,Math.min(100,Math.round(Number(n||80)/5)*5));
-  let amount=80;
-  try{const n=Number(localStorage.getItem(KEY));if(Number.isFinite(n)&&n>=50&&n<=100)amount=clamp(n);}catch(_){}
+  const isWebRelease=document.documentElement.classList.contains('sfw-web-release');
+  const desktop=document.documentElement.classList.contains('sfw-electron')||isWebRelease;
+  // EXE 2.0.1 parity: start desktop preview at 95%; user may adjust with existing zoom bar.
+  let amount=desktop?95:80;
+  if(!desktop){try{const n=Number(localStorage.getItem(KEY));if(Number.isFinite(n)&&n>=50&&n<=100)amount=clamp(n);}catch(_){}}
   const panel=document.getElementById('sfw-step59-zoom');
   const slider=document.getElementById('sfw-step59-range');
   const output=document.getElementById('sfw-step59-percent');

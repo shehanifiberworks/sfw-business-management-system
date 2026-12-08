@@ -195,5 +195,13 @@ function authorizeDelete(documentDescription='') {return new Promise(resolve=>{
 
 const api=Object.freeze({isLoggedIn:()=>loggedIn,verifyForSavedDocument,authorizeNumberChange,authorizeDelete,lock,renderSecuritySettings,checkPIN:check,getFreshIdToken,loginMode:()=>loggedIn?mode:null});window.SFWAuth=api;
 function init(){makeUI();if(getJSON(STORE)){$('sfw-auth-hint')?.remove();}if(sessionOK()){try{const s=JSON.parse(sessionStorage.getItem(SESSION));unlock(s.mode);}catch(e){lock();}}else lock();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+if(document.documentElement.classList.contains('sfw-electron')){
+ // Electron: security UI should appear as soon as <body> exists, before the
+ // heavy document/editor startup completes. Preserve all PIN/session checks.
+ let started=false;
+ const early=()=>{if(started||!document.body)return;started=true;observer?.disconnect();init();};
+ let observer=null;
+ if(document.body)early();
+ else {observer=new MutationObserver(early);observer.observe(document.documentElement,{childList:true});early();}
+}else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

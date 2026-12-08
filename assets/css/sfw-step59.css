@@ -71,3 +71,18 @@
     color:#fff!important;
   }
 }
+
+/* EXE-only tracker-to-sheet alignment. The Quotation Details entry panel is untouched.
+ * The sheet alone is fitted down by SFWWorkspace37.resize() when tracker opens.
+ * This is screen-only; document printing/PDF dimensions remain unchanged. */
+@media screen and (min-width:901px){
+ html:is(.sfw-electron,.sfw-web-release) body.sfw-jt-expanded:not(.sheet-view){
+   margin-right:483px!important;
+   max-width:calc(100vw - 247px - 483px)!important;
+ }
+ html:is(.sfw-electron,.sfw-web-release) body.sfw-jt-expanded:not(.sheet-view) .main-wrapper>.preview-viewport{position:relative;margin-right:0!important;}
+ html:is(.sfw-electron,.sfw-web-release) body.sfw-jt-expanded:not(.sheet-view) .main-wrapper>.preview-viewport>.preview-container{
+   position:absolute!important;top:0!important;right:0!important;left:auto!important;
+   transform-origin:top right!important;margin-right:0!important;
+ }
+}
