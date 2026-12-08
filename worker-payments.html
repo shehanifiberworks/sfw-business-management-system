@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c3453">
+<title>SFW 2.0 | Worker Production & Payments SFW Integrated · V2.1</title>
+<link rel="icon" type="image/webp" href="assets/images/sfw-worker-payments-icon.webp">
+<style>
+#reset-btn[hidden]{display:none!important}
+
+:root{--navy:#081f37;--navy2:#103c60;--sky:#dbe9f3;--bg:#edf3f8;--line:#c8d9e4;--text:#14364b;--muted:#627f92;--ok:#0a7a57;--warn:#996219;--danger:#a33840;--card:#fff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:12px Inter,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}input,select{height:30px;padding:4px 8px;border:1px solid #b6c9d7;border-radius:6px;color:var(--text);background:#fff}h1,h2,h3,p{margin:0}.hide{display:none!important}
+.top{background:linear-gradient(105deg,#09243f,#124e74);color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center}.logo{width:38px;height:38px;border-radius:8px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand h1{font-size:15px}.brand small{display:block;color:#bed5e6;font-size:10px;margin-top:2px}.actions{display:flex;gap:6px;flex-wrap:wrap}.btn{border:1px solid #a8c3d5;background:#fff;color:#164c6d;padding:6px 10px;border-radius:7px;font-weight:750}.btn.dark{background:#1a567d;color:#fff;border-color:#2b6a92}.btn.primary{background:#0d5d94;color:#fff;border-color:#0d5d94}.btn.success{background:#087654;color:#fff;border-color:#087654}.btn.sm{font-size:10px;padding:3px 6px}
+.wrap{max-width:1700px;margin:auto;padding:14px 9px 16px}.banner{background:#e4eef5;border:1px solid #c3d6e3;border-radius:8px;padding:5px 8px;font-size:10px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}.kpi{background:#fff;border:1px solid #d4e1ea;border-radius:8px;padding:6px 9px;box-shadow:0 1px 6px #0d365110}.kpi span{display:block;color:var(--muted);font-size:10px;font-weight:700}.kpi b{display:block;margin-top:3px;font-size:16px;font-variant-numeric:tabular-nums}.kpi.green b{color:var(--ok)}.kpi.credit b{color:var(--warn)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #0d36510d;margin:7px 0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#eef5fa;padding:5px 8px;border-bottom:1px solid var(--line)}.panelhead h2{font-size:12px}.subtle{color:var(--muted);font-size:10px}.toolrow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 8px}.toolrow input{width:220px}.toolrow select{max-width:160px}.fill{flex:1}
+.tablebox{overflow:auto;max-height:60vh;overscroll-behavior:contain;scrollbar-gutter:stable}.compact-table{width:100%;min-width:1540px;border-collapse:separate;border-spacing:0}.compact-table th{position:sticky;top:0;z-index:2;background:#d9e8f2;padding:5px;font-size:10px;text-align:left;white-space:nowrap}.compact-table td{background:#fff;border-bottom:1px solid #e3edf3;padding:2px 5px;line-height:1.12;height:26px}.compact-table tbody tr:hover td{background:#f4fbff}.compact-table tr.selected td{background:#e8f3ff}.compact-table tr.jobhead td{background:#dcebf6!important;border-top:2px solid #8cafc7;border-bottom:1px solid #9bbad0;padding:3px 7px;height:20px;font-weight:800}.compact-table tr.jobhead.alt td{background:#e8eef3!important}.compact-table .right{text-align:right}.compact-table input.rate{width:69px;text-align:right;height:25px}.compact-table .rate-preset{max-width:70px;height:25px;padding:1px 2px;font-size:10px}.compact-table .rate-cell{display:flex;gap:3px;align-items:center;justify-content:flex-end}.compact-table input[type=checkbox]{accent-color:#13669a;width:15px;height:15px}.namecell{display:flex;align-items:flex-start;gap:5px;min-width:0}.namecell .text{min-width:0}.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}.kindchip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:800;flex:0 0 18px}.kindchip.f{background:#e0f1ff;color:#0d5d94}.kindchip.m{background:#efeafe;color:#6b4ca2}.tag{display:inline-block;padding:2px 6px;border-radius:12px;font-size:9px;font-weight:800}.tag.ok{background:#dff4e9;color:#0a6b49}.tag.pending{background:#fff1dc;color:#875816}.tag.part{background:#e4f1ff;color:#2b5f8f}.tag.mould{background:#efeafe;color:#6b4ca2}.stronggreen{color:var(--ok);font-weight:800}.strongamber{color:var(--warn);font-weight:800}.foot{padding:6px 9px;background:#fbfdff;border-top:1px solid #e1edf3;color:var(--muted);font-size:10px}
+.bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:7px}.mini-scroll{max-height:220px;overflow:auto}.mini-table{width:100%;min-width:640px;border-collapse:collapse}.mini-table th{background:#edf5fa;padding:6px;font-size:10px;text-align:left;white-space:nowrap}.mini-table td{padding:6px;border-bottom:1px solid #e4edf2;vertical-align:top}.mini-table .right{text-align:right}.history-items{max-width:240px;line-height:1.2}.empty{text-align:center;padding:16px;color:#738a9a}
+.modal-cover{position:fixed;inset:0;background:#05192cbf;z-index:60;display:flex;align-items:center;justify-content:center;padding:10px}.modal{width:min(980px,100%);max-height:94vh;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 55px #0005}.modal.narrow{width:min(760px,100%)}.modal-head{background:var(--navy);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}.modal-head h2{font-size:14px}.modal-head button{width:30px;height:30px;border:0;border-radius:6px;background:#ffffff22;color:#fff;font-size:19px}.modal-body{padding:12px;overflow:auto}.modal-foot{padding:9px 12px;border-top:1px solid #d5e2eb;display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.fields label{display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:800;color:#577185}.fields input,.fields select{width:100%}.notice,.warning{padding:7px 9px;border-radius:7px;font-size:11px;margin:6px 0}.notice{background:#e6f2fa;border:1px solid #c5dce9;color:#315d79}.warning{background:#fff0d7;border:1px solid #e9c48c;color:#815217}.sectiontitle{font-size:12px;color:#174c6c;margin:8px 0 4px}.alloc-table,.worker-table,.receipt table{width:100%;border-collapse:collapse}.alloc-table th,.worker-table th,.receipt th{background:#eef5fa;font-size:10px;text-align:left;padding:6px}.alloc-table td,.worker-table td,.receipt td{padding:6px;border-bottom:1px solid #e4edf2;vertical-align:top}.alloc-table input[type=number]{width:110px;max-width:100%;text-align:right}.balance-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #d4e2ea}.balance-row b{font-size:13px}.receipt{border:1px solid #d4e4ed;border-radius:12px;padding:16px;background:linear-gradient(180deg,#fff,#f7fbff)}.receipt h2{font-size:20px;margin:5px 0 10px}.receipt .sum{background:#e8f5fc;padding:10px;font-weight:bold;border-radius:8px}.toast{position:fixed;right:15px;bottom:15px;z-index:99;max-width:470px;padding:11px 13px;border-radius:7px;background:#0e4a72;color:#fff;box-shadow:0 4px 25px #0003}.toast.error{background:#922d34}
+.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.top{padding:8px}.actions{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}.actions .btn{font-size:10px;padding:6px}.wrap{padding:6px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.toolrow input{width:100%}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.modal-cover{padding:5px}.modal-body{padding:8px}.alloc-table input[type=number]{width:80px}}
+@media print{body{background:#fff}.top,.wrap,.toast,.modal-foot,.modal-head{display:none!important}.modal-cover{position:static;background:#fff;padding:0}.modal{box-shadow:none;border-radius:0;max-height:none;width:100%}.modal-body{overflow:visible}.receipt{border:none;padding:0}}
+
+/* V5 theme, compact table and styled confirmations */
+body{min-height:100dvh;overflow-x:hidden}body .tablebox{scrollbar-color:#4d7795 #e4edf4}
+body.dark{--bg:#091625;--text:#e4f0fa;--muted:#a7bdcf;--line:#30485d;--card:#0e2236;color:var(--text);background:var(--bg)}
+body.dark .top{background:linear-gradient(105deg,#061323,#0a2d49)}
+body.dark .panel,body.dark .kpi,body.dark .modal,body.dark .modal-body{background:#102338;color:#e5f0fb;border-color:#29455b}
+body.dark .banner,body.dark .panelhead,body.dark .toolrow,body.dark .foot,body.dark .compact-table th,body.dark .mini-table th,body.dark .worker-table th,body.dark .alloc-table th,body.dark .receipt th{background:#19364e;color:#e1effa;border-color:#35546b}
+body.dark .compact-table td,body.dark .mini-table td,body.dark .worker-table td,body.dark .alloc-table td,body.dark .receipt td{background:#102338;color:#e5f0fb;border-color:#30485d}
+body.dark .compact-table tr:hover td,body.dark .compact-table tr.selected td{background:#1a405a}
+body.dark .compact-table tr.jobhead td{background:#214664!important;color:#f0f7ff;border-color:#3b719a}
+body.dark .compact-table tr.jobhead.alt td{background:#213b55!important}
+body.dark input,body.dark select{background:#172f47;color:#e5f0fb;border-color:#41647f}
+body.dark .btn{background:#1b4260;color:#eaf7ff;border-color:#486d86}body.dark .btn.primary{background:#145c93}body.dark .btn.success{background:#116b54}
+body.dark .modal-foot{border-color:#29455b}body.dark .receipt{background:#102338;color:#e5f0fb}body.dark .notice{background:#173b55;color:#d1e9f9;border-color:#3b6d8b}body.dark .warning{background:#4a351d;color:#ffdda8;border-color:#856237}
+body.dark .kpi b,body.dark .receipt h2{color:#e5f0fb}body.dark .kpi.green b{color:#6de7b3}body.dark .kpi.credit b{color:#ffd17c}
+body.dark .stronggreen{color:#77e6bc}body.dark .strongamber{color:#f7c879}body.dark .subtle{color:#a1b8ca}body.dark .sectiontitle{color:#a6ddfa}
+body.dark .balance-row{border-color:#29455b}body.dark .receipt .sum{background:#1a425e}
+body.dark .tablebox{scrollbar-color:#597c97 #112d44}
+.auth-backdrop{position:fixed;inset:0;background:#04101dc9;z-index:130;display:flex;align-items:center;justify-content:center;padding:12px}.auth-box{width:min(460px,100%);background:#f9fcff;color:#16344c;border:1px solid #aac4d6;border-radius:12px;box-shadow:0 20px 60px #0006;overflow:hidden}.auth-box header{background:var(--navy);color:#fff;padding:12px 14px;font-weight:800}.auth-box .auth-content{padding:14px;display:grid;gap:10px}.auth-box .auth-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;padding:10px 14px;border-top:1px solid #d6e4ef}.auth-box label{font-weight:700;font-size:11px;display:grid;gap:4px}.auth-box input{width:100%}.auth-box .auth-note{font-size:11px;color:#5b7080}.auth-box .auth-error{color:#b33b40;font-size:11px;min-height:12px}
+body.dark .auth-box{background:#11263b;color:#e8f3fd;border-color:#41627b}body.dark .auth-box .auth-actions{border-color:#395569}body.dark .auth-box .auth-note{color:#adc4d5}
+.report-page{font-size:11px}.report-page h2{font-size:18px;margin-bottom:7px}.report-page .report-summary{display:flex;gap:16px;flex-wrap:wrap;margin:7px 0 10px;font-weight:750}.report-page table{width:100%;border-collapse:collapse;table-layout:auto}.report-page th{background:#d6e6f2;text-align:left;font-size:10px}.report-page th,.report-page td{border:1px solid #bccfdf;padding:5px;vertical-align:top}.report-page td.num{text-align:right;white-space:nowrap}.report-page .report-foot{font-size:10px;color:#657b8c;margin-top:12px}.report-page tr{break-inside:avoid}
+body.dark .report-page th{background:#274761;color:#fff}body.dark .report-page td{border-color:#446078}
+@media print{ @page{size:A4 landscape;margin:11mm} body{background:#fff!important;color:#111!important}.modal-cover{align-items:initial}.modal,.modal-body{background:#fff!important;color:#111!important}.report-page{color:#111!important}.report-page th{background:#d6e6f2!important;color:#111!important;print-color-adjust:exact}.report-page td{color:#111!important;border-color:#a5baca!important}.receipt{background:#fff!important;color:#111!important} }
+@media(max-width:560px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-top:10px}}
+.btn.warn{color:#9b3d25;background:#fff0e7;border-color:#e6b5a4}body.dark .btn.warn{background:#60312a;color:#ffdbb9;border-color:#985647}
+.auth-content>p:first-child{white-space:pre-line}.archive-label{font-size:10px;font-weight:750;background:#fff1da;color:#855919;padding:2px 6px;border-radius:10px}.archive-table td{vertical-align:top}.archive-table .right{text-align:right}body.dark .auth-content>p:first-child{white-space:pre-line}.archive-label{background:#504025;color:#ffe0a9}
+
+/* V5.2: compact application shell, independent table scrolling and supplied brand icon.
+   No accounting, import, worker, payment, receipt or report logic modified. */
+html{height:100%;overflow:hidden}
+body{height:100dvh;min-height:0!important;max-height:100dvh;overflow:hidden!important;display:flex;flex-direction:column}
+.top{flex:0 0 auto;padding:5px 9px;gap:6px;min-height:43px}
+.brand{gap:7px;min-width:0}
+.logo{width:38px;height:38px;flex:0 0 38px;border-radius:7px;padding:1px;overflow:hidden;border:1px solid #d8e9f2;box-shadow:0 1px 4px #0002}
+.logo img{display:block;width:100%;height:100%;object-fit:contain}
+.brand h1{font-size:14px;line-height:1.1}
+.brand small{font-size:9px;line-height:1.1;margin-top:2px}
+.actions{gap:4px;min-width:0}
+.actions .btn{font-size:10px;padding:4px 7px;line-height:1.1;min-height:26px}
+.wrap{width:100%;max-width:1700px;flex:1 1 auto;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(130px,1.7fr) minmax(125px,.9fr) auto;gap:4px;margin:0 auto;padding:4px 7px 4px!important}
+.banner{padding:3px 7px;min-width:0;min-height:18px;border-radius:6px;gap:5px;flex-wrap:nowrap;align-items:center;line-height:1.1}
+.banner>span{min-width:0;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.banner>b{font-size:9px;flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px;margin:0!important;min-height:0}
+.kpi{min-width:0;padding:5px 8px}
+.kpi span{font-size:9px;line-height:1.05}
+.kpi b{font-size:14px;line-height:1.1;margin-top:2px}
+.wrap>.panel{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;overflow:hidden}
+.panelhead{flex:0 0 auto;padding:4px 7px;gap:5px}
+.toolrow{flex:0 0 auto;padding:4px 7px;gap:4px}
+.tablebox{flex:1 1 auto;max-height:none!important;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:pan-x pan-y}
+.foot{flex:0 0 auto;padding:4px 7px;font-size:9px;line-height:1.1}
+.bottom-grid{min-width:0;min-height:0;gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.bottom-grid>.panel{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;overflow:hidden}
+.mini-scroll{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.wrap>p.subtle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:13px;line-height:13px;font-size:9px;padding:0 2px!important}
+@media(max-width:960px){
+ .bottom-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:620px){
+ .top{flex-direction:column;align-items:stretch;gap:4px;padding:5px 7px}
+ .brand h1{font-size:13px}
+ .brand small{font-size:8px}
+ .logo{width:34px;height:34px;flex-basis:34px}
+ .actions{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:4px;scrollbar-width:thin;overscroll-behavior:contain}
+ .actions .btn{flex:0 0 auto;min-width:0;font-size:9px;min-height:25px;white-space:nowrap}
+ .wrap{grid-template-rows:auto auto minmax(110px,1.55fr) minmax(110px,.9fr) auto;padding:3px 5px!important;gap:3px}
+ .banner{font-size:9px;padding:3px 5px}
+ .banner>b{font-size:8px;max-width:34%}
+ .kpis{display:flex!important;overflow-x:auto;gap:3px;scrollbar-width:thin;overscroll-behavior:contain;flex-shrink:0}
+ .kpi{flex:0 0 122px;min-width:122px;padding:4px 6px}
+ .kpi span{font-size:9px}.kpi b{font-size:12px}
+ .panelhead{padding:4px 5px}
+ .panelhead h2{font-size:11px}
+ .toolrow{display:flex;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior:contain;padding:3px 5px}
+ .toolrow input{flex:0 0 170px;width:170px!important}
+ .toolrow select{flex:0 0 118px;width:118px;max-width:none}
+ .toolrow .btn{flex:0 0 auto}
+ .foot{display:none}
+ .wrap>p.subtle{display:none}
+ .bottom-grid{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .bottom-grid .panelhead h2{font-size:10px}
+ .bottom-grid .panelhead .subtle{display:none}
+}
+@media(max-height:540px){
+ .wrap{grid-template-rows:auto auto minmax(80px,1.6fr) minmax(90px,.9fr) 0}
+ .wrap>p.subtle,.foot{display:none}
+}
+/* Printing reports and receipts must remain paginated independently of the app shell. */
+@media print{
+ html,body{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important}
+ .wrap{display:none!important}
+ .modal-cover{position:static!important;display:block!important}
+ .modal{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
+ .modal-body{overflow:visible!important}
+}
+
+
+/* V5.3: mouse/touch/keyboard adjustable lower panels only; no payment logic changed. */
+.wrap{grid-template-rows:auto auto minmax(130px,var(--top-pane-fr,1.7fr)) 9px minmax(125px,var(--bottom-pane-fr,.9fr)) auto}
+.lower-resizer{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:9px;height:9px;align-self:stretch;cursor:row-resize;background:linear-gradient(180deg,transparent 38%,#b8ccdd 38%,#b8ccdd 62%,transparent 62%);border-radius:5px;touch-action:none;user-select:none;outline-offset:2px;position:relative;z-index:5}
+.lower-resizer:hover,.lower-resizer.dragging,.lower-resizer:focus-visible{background:linear-gradient(180deg,transparent 24%,#6da7ce 24%,#6da7ce 76%,transparent 76%)}
+.resize-hint{background:var(--navy);border:1px solid #668ba6;color:#fff;padding:2px 13px;border-radius:12px;font-size:9px;line-height:12px;font-weight:700;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px #112e481b}
+.resize-grip{height:4px;width:20px;flex:0 0 20px;background:repeating-linear-gradient(90deg,#759fbc 0 3px,transparent 3px 7px);border-radius:5px;pointer-events:none}
+body.dark .lower-resizer{background:linear-gradient(180deg,transparent 38%,#315a75 38%,#315a75 62%,transparent 62%)}
+body.dark .lower-resizer:hover,body.dark .lower-resizer.dragging,body.dark .lower-resizer:focus-visible{background:linear-gradient(180deg,transparent 24%,#6a9bc0 24%,#6a9bc0 76%,transparent 76%)}
+body.dark .resize-hint{background:#163e5a;border-color:#517993;color:#eaf6ff}
+@media(max-width:620px){.wrap{grid-template-rows:auto auto minmax(110px,var(--top-pane-fr,1.55fr)) 9px minmax(110px,var(--bottom-pane-fr,.9fr)) auto}.resize-hint{font-size:8px;padding:2px 10px}}
+@media(max-height:540px){.wrap{grid-template-rows:auto auto minmax(80px,var(--top-pane-fr,1.6fr)) 9px minmax(90px,var(--bottom-pane-fr,.9fr)) 0}}
+@media print{.lower-resizer{display:none!important}}
+
+
+/* Step 62.1: mobile-only bottom sheets, immersive items view, printable A4 order sheets. */
+.mobile-items-expand,.mobile-bottom-dock,.mobile-sheet-backdrop{display:none!important}
+#integrated-close-btn{border-color:#a8c8dd;background:#103b5f;color:#fff}
+@media(max-width:700px), (max-width:960px) and (pointer:coarse){.desktop-ordersheet{display:none!important}}
+@media(max-width:700px), (max-width:960px) and (pointer:coarse){
+ .mobile-items-expand{display:inline-flex!important;align-items:center;justify-content:center;background:#0f5c8b!important;color:#fff!important}
+ .lower-resizer{display:none!important}
+ .wrap{grid-template-rows:auto auto minmax(0,1fr) 0 0!important;padding-bottom:46px!important}
+ .bottom-grid{display:none!important}
+ .mobile-bottom-dock{display:grid!important;position:fixed;bottom:0;left:0;right:0;z-index:50;grid-template-columns:1fr 1fr;gap:5px;padding:6px max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));background:#082a46;border-top:1px solid #245777;box-shadow:0 -5px 22px #10283e44}
+ .actions #integrated-close-btn{order:-1;position:sticky;left:0;z-index:2}
+ .mobile-sheet-tab{border:1px solid #6f9fbe;border-radius:7px;background:#195476;color:#fff;padding:8px 4px;font-weight:750;font-size:10px;line-height:1.25;min-height:38px}
+ .mobile-sheet-tab[aria-expanded=true]{background:#e5f3ff;color:#0e3d64}
+ .mobile-sheet-backdrop:not([hidden]){display:block!important;position:fixed;inset:0;z-index:40;background:#051d30a8}
+ body.mobile-sheet-open .bottom-grid{position:fixed!important;display:flex!important;flex-direction:column;top:auto;bottom:calc(49px + env(safe-area-inset-bottom));left:4px;right:4px;height:min(72dvh,590px);z-index:45;background:var(--card);border:1px solid var(--line);border-radius:13px 13px 5px 5px;box-shadow:0 -10px 40px #0005;overflow:hidden;padding-top:22px}
+ body.mobile-sheet-open .bottom-grid::before{content:'Swipe up/down inside table • Tap outside to close';position:absolute;left:8px;right:8px;top:4px;color:var(--muted);font-size:9px;text-align:center}
+ body.mobile-sheet-open .bottom-grid>.panel{display:none!important;flex:1 1 auto;min-height:0;min-width:0;margin:0;border:0;border-radius:0;overflow:hidden}
+ body.mobile-sheet-credit .bottom-grid>.panel:first-child,body.mobile-sheet-history .bottom-grid>.panel:nth-child(2){display:flex!important}
+ body.mobile-sheet-open .bottom-grid .mini-scroll{height:100%;max-height:none!important;overflow:auto}
+ body.items-immersive .wrap>.panel{position:fixed;inset:0;z-index:65;background:var(--card);border:0;border-radius:0;box-shadow:none}
+ body.items-immersive .wrap>.panel .tablebox{height:100%;min-height:0;max-height:none!important}
+ body.items-immersive .top,body.items-immersive .banner,body.items-immersive .kpis,body.items-immersive .mobile-bottom-dock,body.items-immersive .mobile-sheet-backdrop{display:none!important}
+ body.items-immersive .wrap>.panel .panelhead{background:#0b3451;color:#fff}
+ body.items-immersive .wrap>.panel .panelhead h2,body.items-immersive .wrap>.panel .subtle{color:#e7f4ff}
+ body.items-immersive #items-fullscreen-btn{background:#fff!important;color:#0e4264!important}
+ body.items-immersive .wrap>.panel .foot{display:none}
+ body.items-immersive .wrap>.panel .toolrow{background:#e8f2fa}
+ body.items-immersive .compact-table{display:block;min-width:0;width:100%;table-layout:auto}
+ body.items-immersive .compact-table tbody{display:block;width:100%}
+ body.items-immersive .compact-table tr.jobhead td{white-space:normal}
+ body.items-immersive .compact-table thead{display:none}
+ body.items-immersive .compact-table tbody tr:not(.jobhead){display:grid;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:2px solid #94aec0;background:var(--card);padding:3px;gap:2px}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td{min-width:0;min-height:35px;height:auto;padding:2px 3px;border:1px solid #d0dee7;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:9px;line-height:1.18;overflow:visible}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td::before{content:attr(data-col);display:block;font-size:8px;font-weight:750;color:var(--muted);margin-bottom:2px}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td .clip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td .namecell{gap:2px}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td .kindchip{width:14px;height:14px;flex-basis:14px;font-size:8px}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td select,body.items-immersive .compact-table tbody tr:not(.jobhead)>td input.rate{min-width:0;width:100%;max-width:100%;height:24px;font-size:9px}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td .rate-cell{flex-wrap:wrap}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td .btn.sm{font-size:8px;padding:2px 3px}
+ body.items-immersive .compact-table tbody tr.jobhead{display:block;width:100%}
+ body.items-immersive .compact-table tbody tr.jobhead td{display:block;width:100%}
+}
+@media(max-width:700px) and (orientation:portrait), (max-width:960px) and (pointer:coarse) and (orientation:portrait){
+ body.items-immersive .compact-table tbody tr:not(.jobhead){grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.items-immersive .compact-table tbody tr:not(.jobhead)>td:last-child{grid-column:auto / span 2}
+}
+
+
+/* Step 62.7: Select several RD jobs and a real month-range basis. */
+.rp-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rp-job-chooser{margin:9px 0;border:1px solid #d1e0ec;border-radius:8px;overflow:hidden}
+.rp-job-toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px;background:#edf5fb;padding:7px 10px;font-size:11px}
+.rp-job-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:7px;max-height:235px;overflow:auto}
+.rp-job-choice{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid #e0edf4;border-radius:6px;min-width:0;cursor:pointer}
+.rp-job-choice input{width:16px;height:16px;flex:0 0 auto}
+.rp-job-choice span{font-size:11px;font-weight:750;min-width:0}.rp-job-choice small{font-size:9px;font-weight:400;color:#60788b;display:block}
+body.dark .rp-job-chooser,body.dark .rp-job-choice{border-color:#3a607d}body.dark .rp-job-toolbar{background:#193f5d}
+@media(max-width:600px){.rp-fields,.rp-job-checks{grid-template-columns:1fr 1fr}}
+@media print{html,body{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}.modal{max-height:none!important;height:auto!important}.modal-body{overflow:visible!important;max-height:none!important}.rp-job-chooser{display:none!important}.report-page{break-inside:auto;page-break-inside:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo"><img src="assets/images/sfw-worker-payments-icon.webp" alt="SFW Worker Payments logo" width="36" height="36" decoding="async"></div><div><h1>Worker Production &amp; Payments <span style="font-size:10px;opacity:.7">SFW Integrated · V2.1</span></h1><small>VibeX App Solutions · Integrated SFW 2.0 · Production and Payments</small></div></div>
+  <div class="actions">
+    <button class="btn dark" id="import-btn">↑ Import Backup</button>
+    <button class="btn dark" id="same-origin-btn">↻ Sync Quotations</button>
+    <button class="btn dark" id="reports-btn">▤ A4 Reports</button><button class="btn dark" id="theme-btn" aria-pressed="false">☾ Dark Mode</button><button class="btn dark" id="backup-btn">↓ Backup Payments</button>
+    <button class="btn dark" id="reset-btn" hidden aria-hidden="true">↺ Reset Demo</button><button class="btn dark" id="integrated-close-btn" type="button" title="Close Production & Worker Payments">× Close</button>
+  </div>
+  <input id="file" class="sr-only" type="file" accept=".json,application/json">
+</header>
+<main class="wrap">
+  <div class="banner"><span id="source-label">Loading saved Quotations / Formers / Moulds</span><b>Worker payments saved locally · Included in SFW Backup · Live Google Sheets sync available after new Bridge setup</b></div>
+  <div class="kpis" id="metrics"></div>
+
+  <section class="panel">
+    <div class="panelhead"><h2>Former &amp; Mould Items <span id="item-count" class="subtle"></span></h2><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn sm primary" id="open-pay">＋ Record Payment</button><button class="btn sm" id="open-workers">Workers &amp; Personal Payments</button><button class="btn sm mobile-items-expand" id="items-fullscreen-btn" type="button" aria-pressed="false" title="Fullscreen Former & Mould Items; rotate your phone to landscape">⛶ Fullscreen / Landscape</button></div></div>
+    <div class="toolrow">
+      <input id="search" placeholder="Search RD / item / D.O. / worker">
+      <select id="job-filter"><option value="all">All RD jobs</option></select>
+      <select id="status-filter"><option value="all">All statuses</option><option value="complete">Production complete</option><option value="pending">Pending production</option><option value="due">Payment outstanding</option><option value="partial">Partially paid</option></select>
+      <select id="worker-filter"><option value="all">All workers</option></select>
+      <button class="btn sm" id="select-visible">Select visible</button>
+      <button class="btn sm" id="clear-select">Clear</button>
+      <div class="fill"></div><button class="btn sm hide" id="archive-btn" title="Previously linked items not present in latest quotation source">Archived items · 0</button><span id="selection-count" class="subtle"></span>
+    </div>
+    <div class="tablebox" id="worker-items-scroll"><table class="compact-table"><thead><tr><th>✓</th><th>RD No</th><th>Quotation No</th><th>Order Date</th><th>Former / Mould</th><th>Side</th><th>Size</th><th class="right">Qty</th><th>D.O. No / Date</th><th>Production</th><th>Worker</th><th class="right">Rate Rs</th><th class="right">Cost</th><th class="right">Paid</th><th class="right">Due</th><th>Actions / Payment details</th></tr></thead><tbody id="item-rows"></tbody></table></div>
+    <div class="foot">Quotation details are read-only. D.O. + date = completed Former. Moulds show as completed when marked finished. Pending items may still receive payments. F = Former and M = Mould. Items are grouped by each RD / quotation job.</div>
+  </section>
+
+  <div id="lower-resizer" class="lower-resizer" role="separator" aria-label="Resize Worker Credit and Payment History panels" aria-orientation="horizontal" aria-valuemin="15" aria-valuemax="85" aria-valuenow="35" tabindex="0" title="Drag up or down to change lower panel height. Double-click to reset."><span class="resize-grip" aria-hidden="true"></span><span class="resize-hint">Drag to resize lower panels</span><span class="resize-grip" aria-hidden="true"></span></div>
+  <div class="bottom-grid" id="mobile-lower-sheet">
+    <section class="panel"><div class="panelhead"><h2>Overpayments / Worker Credit</h2><span class="subtle">Previously paid · Available for later item allocations</span></div><div class="mini-scroll"><table class="mini-table"><thead><tr><th>Worker</th><th>Receipt / paid date</th><th class="right">Original Rs</th><th class="right">Available Rs</th><th>Action</th></tr></thead><tbody id="credit-rows"></tbody></table></div></section>
+    <section class="panel"><div class="panelhead"><h2>Payment History &amp; WhatsApp Receipts</h2><span class="subtle">View items, allocate more, or open receipt / WhatsApp</span></div><div class="mini-scroll"><table class="mini-table"><thead><tr><th>Paid date</th><th>Worker</th><th>Receipt</th><th>Allocated items</th><th class="right">Bank paid</th><th class="right">Item allocated</th><th class="right">Credit</th><th>Actions</th></tr></thead><tbody id="history-rows"></tbody></table></div></section>
+  </div>
+  <nav class="mobile-bottom-dock" aria-label="Worker payments quick panels"><button class="mobile-sheet-tab" type="button" data-open-sheet="credit" aria-expanded="false">◉ Overpayments / Worker Credit</button><button class="mobile-sheet-tab" type="button" data-open-sheet="history" aria-expanded="false">▤ Payment History &amp; WhatsApp Receipts</button></nav>
+  <p class="subtle" style="padding:6px 2px">This integrated module does not alter quotation or invoice records. Importing SFW backup reads job/item details only. Allocate old worker credits without recording a new bank transfer. Export Worker Payments or Main SFW Backup before clearing browser storage.</p>
+</main>
+<div id="mobile-sheet-backdrop" class="mobile-sheet-backdrop" hidden></div>
+<div id="modal-root" class="hide"></div>
+<div id="toast" class="toast hide"></div>
+<script>
+(()=>{'use strict';
+// The worker page must be opened from a signed-in main SFW session.
+// This is a UI gate only, not server-side access control on a static site.
+try{const session=JSON.parse(sessionStorage.getItem('sfw_session_v38')||'null');
+ if(!session||!Number.isFinite(session.expires)||session.expires<Date.now()) {
+  document.body.innerHTML='<main style=\"font:14px Arial;padding:24px;color:#17364c\"><h2>SFW sign-in required</h2><p>Sign in to the main SFW application, then open Workspace → Production & Worker Payments.</p><a href=\"index.html\">Open SFW App</a></main>';return;
+ }
+}catch(e){document.body.textContent='Please sign in to the main SFW application first.';return;}
+
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=n=>'Rs '+fmt.format(Number(n||0));
+const cents=n=>Math.round(Number(n||0)*100);
+const val=c=>Math.round(c)/100;
+const safe=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const uid=()=>globalThis.crypto?.randomUUID?.()||('id'+Date.now()+Math.random().toString(36).slice(2));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const displayOrderDate=value=>{const s=String(value||'').trim().slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4);if(/^\d{2}\/\d{2}\/\d{4}$/.test(s))return s;return '—'};
+const norm=s=>String(s??'').trim().toUpperCase();
+const KEY='sfw_worker_payments_main_v1', PREVIOUS_KEY='sfw_worker_payments_main_no_legacy'; // Migrate V4 once; V5 reversal audit cannot be overwritten by an old V4 page
+let db, selected=new Set(), toastTimer, modalState={mode:null,txId:null,workerId:'',focusPartId:'',selection:new Set(),amounts:{}};
+
+function sample(){return {version:5,sourceName:'Main SFW saved quotations · Not loaded yet',sourceDate:today(),workers:[],parts:[],payments:[],audit:[]}}
+function valid(v){return v&&[2,3,4,5].includes(v.version)&&Array.isArray(v.workers)&&Array.isArray(v.parts)&&Array.isArray(v.payments)}
+function migrate(v){if(!valid(v)) throw Error('Invalid data');const x=structuredClone(v);x.version=5;x.audit=Array.isArray(x.audit)?x.audit:[];x.workers.forEach(w=>{if(w.active===undefined)w.active=true});x.payments.forEach(t=>t.allocations=(t.allocations||[]).map(a=>({...a,id:a.id||uid(),partId:a.partId,amount:Number(a.amount||0),allocatedAt:a.allocatedAt||t.date})));return x}
+try{const stored=JSON.parse(localStorage.getItem(KEY)||'null'),previous=JSON.parse(localStorage.getItem(PREVIOUS_KEY)||'null');db=valid(stored)?migrate(stored):valid(previous)?migrate(previous):sample()}catch{db=sample()}
+if(!db.audit)db.audit=[];db.workers.forEach(w=>{if(w.active===undefined)w.active=true});
+let sfwDirtyNoticeAt=0;
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+ // Notify the containing SFW application that worker/payment data changed.
+ // No financial data is sent over postMessage; the parent syncs its own local store.
+ if((window.parent!==window || (window.opener&&!window.opener.closed))&&Date.now()-sfwDirtyNoticeAt>2000){
+  sfwDirtyNoticeAt=Date.now();
+  const mainWindow=window.parent!==window?window.parent:window.opener;
+  mainWindow?.postMessage({type:'SFW_WORKER_PAYMENTS_DIRTY'},location.origin);
+ }
+}
+const worker=id=>db.workers.find(w=>w.id===id), part=id=>db.parts.find(p=>p.id===id), payment=id=>db.payments.find(t=>t.id===id);
+const kindChip=p=>`<span class="kindchip ${p.kind==='Mould'?'m':'f'}">${p.kind==='Mould'?'M':'F'}</span>`;
+const wname=id=>worker(id)?.name||'Unassigned';
+const totalCost=p=>Number(p.rate||0)*Number(p.qty||0);
+const paidFor=p=>db.payments.reduce((s,t)=>s+(t.reversedAt?0:(t.allocations||[]).filter(a=>!a.reversedAt&&a.partId===p.id).reduce((a,b)=>a+Number(b.amount||0),0)),0);
+const dueFor=p=>Math.max(0,totalCost(p)-paidFor(p));
+const completed=p=>p.kind==='Mould'?!!p.mouldDone:(p.deliveryConfirmed===true || (p.deliveryConfirmed===null&&!!(String(p.doNo||'').trim()&&String(p.delDate||'').match(/^\d{4}-\d{2}-\d{2}$/))));
+const paymentUsed=t=>t.reversedAt?0:(t.allocations||[]).reduce((s,a)=>s+(a.reversedAt?0:Number(a.amount||0)),0);
+const paymentCredit=t=>t.reversedAt?0:Math.max(0,Number(t.amount||0)-paymentUsed(t));
+const activeParts=()=>db.parts.filter(p=>!p.archived);
+const archivedParts=()=>db.parts.filter(p=>p.archived);
+const jobDate=key=>activeParts().find(p=>p.rd+'|'+p.quote===key)?.orderDate||'';
+const sortJobKeys=(a,b)=>String(jobDate(b)).localeCompare(String(jobDate(a)))||b.localeCompare(a,undefined,{numeric:true});
+const jobs=()=>[...new Set(activeParts().map(p=>p.rd+'|'+p.quote))].sort(sortJobKeys);
+const PREIMPORT_SNAPSHOT_KEY='sfw_worker_main_v1_pre_import_snapshot';
+function partIdentity(p){
+ // Do not use Quotation Number or item index as the sole basis for reassignment.
+ // Both can change. Item identity must have the same RD, description, kind, side and size.
+ const tidy=x=>String(x??'').normalize('NFKC').trim().replace(/\s+/g,' ').toUpperCase();
+ return [p.rd,p.kind,p.name,p.side,p.size].map(tidy).join('\u001f');
+}
+function mergeImportedParts(incoming){
+ const linkedIds=new Set(db.payments.flatMap(t=>(t.allocations||[]).map(a=>a.partId)));
+ const canMatch=(old,next)=>partIdentity(old)===partIdentity(next) && (Number(old.qty)===Number(next.qty)||!linkedIds.has(old.id));
+ const oldParts=db.parts, oldById=new Map(oldParts.map(p=>[p.id,p]));
+ const countSignature=rows=>{const m=new Map();for(const p of rows){const key=partIdentity(p);m.set(key,(m.get(key)||0)+1)}return m};
+ const oldCounts=countSignature(oldParts), newCounts=countSignature(incoming);
+ const uniqueOld=new Map();for(const p of oldParts)if(oldCounts.get(partIdentity(p))===1)uniqueOld.set(partIdentity(p),p);
+ const consumedOld=new Set(),usedIds=new Set(),merged=[];
+ let exact=0, semantic=0, fresh=0;
+ for(const next of incoming){
+  let matched=null;
+  const exactCandidate=oldById.get(next.id);
+  if(exactCandidate && !consumedOld.has(exactCandidate.id) && canMatch(exactCandidate,next)){
+   matched=exactCandidate;exact++;
+  }else if(oldCounts.get(partIdentity(next))===1 && newCounts.get(partIdentity(next))===1){
+   const candidate=uniqueOld.get(partIdentity(next));
+   if(candidate&&!consumedOld.has(candidate.id)&&canMatch(candidate,next)){matched=candidate;semantic++}
+  }
+  if(matched){
+   consumedOld.add(matched.id);usedIds.add(matched.id);
+   merged.push({...next,id:matched.id,workerId:matched.workerId,rate:matched.rate,mouldDone:matched.mouldDone,archived:false,archivedAt:null,archivedReason:null});
+  }else{
+   let id=next.id,n=1;
+   // An old paid record's ID must NEVER be silently assigned to a different new item.
+   while(oldById.has(id)||usedIds.has(id)){id=next.id+'|new-source-'+n++;}
+   usedIds.add(id);merged.push({...next,id,archived:false});fresh++;
+  }
+ }
+ const archived=[];let linkedArchived=0;
+ for(const old of oldParts){if(consumedOld.has(old.id))continue;
+  if(linkedIds.has(old.id) && !old.archived)linkedArchived++; // Count only newly archived paid items; an old archive must not block every Sync.
+  archived.push({...old,archived:true,archivedAt:old.archivedAt||new Date().toISOString(),archivedReason:old.archivedReason||'Not present or safely identifiable in the latest SFW import'});
+ }
+ const result=[...merged,...archived];
+ if(new Set(result.map(p=>p.id)).size!==result.length)throw Error('Import identity conflict: no changes were made.');
+ for(const t of db.payments)for(const a of(t.allocations||[]))if(!result.some(p=>p.id===a.partId))throw Error('A payment record would be orphaned: import cancelled without changes.');
+ return {result,active:merged.length,archived:archived.length,linkedArchived,exact,semantic,fresh};
+}
+async function applyQuotationImport(parts,sourceName){
+ const plan=mergeImportedParts(parts);
+ const message=`Import ${plan.active} current SFW items?\n\nMatched by ID: ${plan.exact}\nMatched by unique item details: ${plan.semantic}\nNew items: ${plan.fresh}\nPreviously imported/edited items kept in archive: ${plan.archived} (${plan.linkedArchived} linked to payment history).\n\nArchived items are excluded from active job counts, but all earlier bank receipts, worker rates and item allocation links remain intact. A local pre-import recovery snapshot will be saved.`;
+ if(!(await themedConfirm('Safe Import — Preserve Payment History',message)))return false;
+ // Required checkpoint BEFORE any change: never proceed if the recovery copy cannot be stored.
+ try{localStorage.setItem(PREIMPORT_SNAPSHOT_KEY,JSON.stringify(db));}
+ catch(e){await themedAlert('Import paused — Backup needed','Browser storage could not save the pre-import recovery copy. Please use Backup Demo and free storage before retrying.');return false}
+ db.parts=plan.result;
+ db.sourceName=sourceName;db.sourceDate=today();selected.clear();render();
+ toast(`${plan.active} current items imported; ${plan.archived} older items preserved in archive. Payment history intact.`);
+ return true;
+}
+function showArchivedItems(){
+ const items=archivedParts();const paid=items.reduce((sum,p)=>sum+paidFor(p),0);
+ const body=`<div class="notice">These older item records were not safely matched to the latest SFW import. They are <b>excluded from current job totals</b>, but kept to protect payment records, bank references and historical worker assignments. They are read-only. <b>${items.length}</b> archived; historical allocations: <b>${money(paid)}</b>.</div>
+ <div style="max-height:440px;overflow:auto"><table class="worker-table archive-table"><thead><tr><th>Old RD / Quote</th><th>Former / Mould</th><th>Worker</th><th class="right">Paid</th><th>History</th></tr></thead><tbody>${items.map(p=>`<tr><td><b>RD ${safe(p.rd)}</b><div class="subtle">Q ${safe(p.quote)}</div></td><td>${kindChip(p)} ${safe(p.name)}<div class="subtle">${safe(p.kind)} · ${safe(p.side)} · ${safe(p.size)}</div></td><td>${safe(wname(p.workerId))}</td><td class="right">${money(paidFor(p))}</td><td><button class="btn sm" data-archived-history="${safe(p.id)}">Payments</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No archived items.</td></tr>'}</tbody></table></div>`;
+ showModal('Archived Items — Financial History Preserved',body,[{label:'Close',click:closeModal}],true);
+ $('modal-root').querySelectorAll('[data-archived-history]').forEach(b=>b.onclick=()=>renderItemDetails(b.dataset.archivedHistory));
+}
+
+const MAIN_PIN_STORE='sfw_local_pin_pbkdf2_v38';
+const PIN_LOCK='sfw_worker_demo_attempts_v5';
+const THEME_KEY='sfw_worker_demo_theme_v5';
+function parseStore(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
+function authRecord(){const row=parseStore(MAIN_PIN_STORE);return row?.salt&&row?.hash&&/^[0-9a-f]+$/i.test(row.salt)?{row,key:MAIN_PIN_STORE}:null}
+const hex=bytes=>Array.from(bytes).map(v=>v.toString(16).padStart(2,'0')).join('');
+async function derivePIN(pin,salt,iterations=180000){
+ if(!globalThis.crypto?.subtle)throw Error('Secure browser context needed to verify offline password (HTTPS or localhost).');
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+ return hex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(salt.match(/../g).map(h=>parseInt(h,16))),iterations:Number(iterations)||180000,hash:'SHA-256'},raw,256)));
+}
+function themedDialog({title,description='',fields=[],confirmLabel='Continue',danger=false}){
+ return new Promise(resolve=>{
+  const backdrop=document.createElement('div');backdrop.className='auth-backdrop';
+  const inputs=fields.map(f=>`<label>${safe(f.label)}<input name="${safe(f.name)}" type="${f.type||'text'}" ${f.required?'required':''} ${f.minlength?`minlength="${f.minlength}"`:''} autocomplete="off" placeholder="${safe(f.placeholder||'')}"></label>`).join('');
+  backdrop.innerHTML=`<div class="auth-box" role="dialog" aria-modal="true"><header>${safe(title)}</header><form class="auth-content"><p>${safe(description)}</p>${inputs}<p class="auth-error" role="alert"></p><div class="auth-actions"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn ${danger?'warn':'primary'}" type="submit">${safe(confirmLabel)}</button></div></form></div>`;
+  document.body.appendChild(backdrop);const form=backdrop.querySelector('form');let finished=false;
+  const done=v=>{if(finished)return;finished=true;document.removeEventListener('keydown',esc);backdrop.remove();resolve(v)};
+  const esc=e=>{if(e.key==='Escape'){e.preventDefault();done(null)}};
+  document.addEventListener('keydown',esc);backdrop.querySelector('[data-cancel]').onclick=()=>done(null);
+  backdrop.addEventListener('click',e=>{if(e.target===backdrop)done(null)});
+  form.onsubmit=e=>{e.preventDefault();const vals=Object.fromEntries(new FormData(form).entries());done(vals)};
+  form.querySelector('input')?.focus();if(!fields.length)form.querySelector('button[type=submit]')?.focus();
+ });
+}
+async function themedConfirm(title,description,danger=false){return !!(await themedDialog({title,description,confirmLabel:danger?'Confirm action':'Continue',danger}))}
+async function themedAlert(title,description){await themedDialog({title,description,confirmLabel:'OK'})}
+async function authorizeSensitive(action,description,requireReason=false){
+ let rec=authRecord();
+ if(!rec){await themedAlert('Main SFW Password Required','Set your Offline Password in the main SFW Security settings, then repeat the action.');return null;}
+ const failures=parseStore(PIN_LOCK)||{count:0,until:0};
+ if(Number(failures.until)>Date.now()){await themedAlert('Too many attempts','Try again after '+Math.ceil((failures.until-Date.now())/1000)+' seconds.');return null}
+ const fields=[{name:'password',label:'Offline Password',type:'password',required:true}];if(requireReason)fields.push({name:'reason',label:'Reason for reversal',required:true,placeholder:'Incorrect amount, duplicate payment, etc.'});
+ const data=await themedDialog({title:action,description,fields,confirmLabel:'Verify and '+action,danger:true});
+ if(!data)return null;
+ try{
+   if(!/^\d{6,12}$/.test(data.password)||await derivePIN(data.password,rec.row.salt,rec.row.iterations)!==rec.row.hash){
+     const count=(failures.count||0)+1;localStorage.setItem(PIN_LOCK,JSON.stringify({count:count>=5?0:count,until:count>=5?Date.now()+60000:0}));await themedAlert('Incorrect Password','No changes were made.');return null;
+   }
+   if(requireReason&&!String(data.reason||'').trim()){await themedAlert('Reason is required','Enter a reason for this reversal. No changes were made.');return null}
+   localStorage.removeItem(PIN_LOCK);return {reason:String(data.reason||'').trim()};
+ }catch(e){await themedAlert('Password verification failed',e.message);return null}
+}
+const auditEvent=(kind,data)=>{db.audit=db.audit||[];db.audit.unshift({id:uid(),kind,at:new Date().toISOString(),...data})};
+function setTheme(dark){document.body.classList.toggle('dark',!!dark);$('theme-btn').textContent=dark?'☀ Light Mode':'☾ Dark Mode';$('theme-btn').setAttribute('aria-pressed',String(!!dark));localStorage.setItem(THEME_KEY,dark?'dark':'light')}
+
+function toast(msg,type=''){if(type==='error'){void themedAlert('Action cannot be completed',msg);return;}const el=$('toast');el.textContent=msg;el.className='toast '+type;el.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hide'),4600)}
+function wordStatus(p){const paid=paidFor(p), due=dueFor(p); if(completed(p)){if(!Number(p.rate||0)) return 'Completed · Rate needed'; return due<0.01?'Paid':paid>0?'Partial · Due':'Payment due'} return paid>0?'Pending · Advance':'Pending'}
+function showModal(title,body,actions=[],narrow=false){const root=$('modal-root');root.classList.remove('hide');root.innerHTML=`<div class="modal-cover"><div class="modal ${narrow?'narrow':''}"><div class="modal-head"><h2>${safe(title)}</h2><button id="modal-close">×</button></div><div class="modal-body">${body}</div><div class="modal-foot" id="modal-foot"></div></div></div>`;$('modal-close').onclick=closeModal;root.querySelector('.modal-cover').onclick=e=>{if(e.target.classList.contains('modal-cover'))closeModal()};const foot=$('modal-foot');actions.forEach(a=>{const b=document.createElement('button');b.className='btn '+(a.style||'');b.textContent=a.label;b.onclick=a.click;foot.appendChild(b)})}
+function closeModal(){modalState={mode:null,txId:null,workerId:'',focusPartId:'',selection:new Set(),amounts:{}};$('modal-root').innerHTML='';$('modal-root').classList.add('hide')}
+function workerOptions(selectedId='',includeBlank=true){return (includeBlank?'<option value="">— Choose worker —</option>':'')+db.workers.filter(w=>w.active!==false||w.id===selectedId).map(w=>`<option value="${safe(w.id)}" ${w.id===selectedId?'selected':''}>${safe(w.name)}${w.active===false?' (removed)':''}</option>`).join('')}
+function txSummary(tx){const rows=(tx.allocations||[]).map(a=>({a,p:part(a.partId)})); if(!rows.length) return '<span class="subtle">No item allocated yet</span>'; return rows.slice(0,2).map(({a,p})=>`<div>${kindChip(p)}RD ${safe(p?.rd||'—')} · ${safe(p?.name||'—')} <span class="subtle">${money(a.amount)}${tx.reversedAt||a.reversedAt?' (reversed)':''}</span></div>`).join('')+(rows.length>2?`<div class="subtle">+${rows.length-2} more</div>`:'')}
+
+function renderFilters(){const jobSel=$('job-filter'), workerSel=$('worker-filter'); const oldJob=jobSel.value||'all', oldWorker=workerSel.value||'all'; jobSel.innerHTML='<option value="all">All RD jobs</option>'+jobs().map(j=>`<option value="${safe(j)}">RD ${safe(j.replace('|',' / Q '))}</option>`).join(''); workerSel.innerHTML='<option value="all">All workers</option>'+db.workers.map(w=>`<option value="${safe(w.id)}">${safe(w.name)}${w.active===false?' (removed)':''}</option>`).join(''); if([...jobSel.options].some(o=>o.value===oldJob)) jobSel.value=oldJob; if([...workerSel.options].some(o=>o.value===oldWorker)) workerSel.value=oldWorker; }
+function filteredParts(){const search=$('search').value.trim().toLowerCase(), job=$('job-filter').value, status=$('status-filter').value, wid=$('worker-filter').value; return activeParts().filter(p=>{if(job!=='all' && p.rd+'|'+p.quote!==job) return false; if(wid!=='all' && p.workerId!==wid) return false; const text=[p.rd,p.quote,p.name,p.kind,p.side,p.size,p.doNo,p.delDate,p.orderDate,wname(p.workerId)].join(' ').toLowerCase(); if(search && !text.includes(search)) return false; if(status==='complete' && !completed(p)) return false; if(status==='pending' && completed(p)) return false; if(status==='due' && dueFor(p)<=0) return false; if(status==='partial' && paidFor(p)<=0) return false; return true; }).sort((a,b)=>String(b.orderDate||'').localeCompare(String(a.orderDate||''))||(b.rd+'|'+b.quote).localeCompare(a.rd+'|'+a.quote,undefined,{numeric:true})); }
+function renderMetrics(){const active=activeParts();const total=active.reduce((s,p)=>s+totalCost(p),0), applied=active.reduce((s,p)=>s+paidFor(p),0), credit=db.payments.reduce((s,t)=>s+paymentCredit(t),0); const vals=[['Total parts',active.length,''],['Production completed',active.filter(completed).length,'green'],['Total cost',money(total),''],['Applied to items',money(applied),'green'],['Available worker credit',money(credit),'credit']]; $('metrics').innerHTML=vals.map(v=>`<div class="kpi ${v[2]}"><span>${v[0]}</span><b>${v[1]}</b></div>`).join(''); $('source-label').textContent='Source: '+db.sourceName+' · '+db.sourceDate + (archivedParts().length?' · '+archivedParts().length+' older item records archived safely':''); }
+function renderItems(){const rows=filteredParts(); $('item-count').textContent=`· ${rows.length}/${activeParts().length}`;const arch=archivedParts().length;$('archive-btn').textContent='Archived records · '+arch;$('archive-btn').classList.toggle('hide',arch===0); $('selection-count').textContent=selected.size+' selected'; let out='', prev='', g=0; for(const p of rows){const key=p.rd+'|'+p.quote; if(key!==prev){g++; prev=key; const same=rows.filter(x=>x.rd===p.rd&&x.quote===p.quote); out+=`<tr class="jobhead ${g%2===0?'alt':''}"><td colspan="16">RD ${safe(p.rd)} · Quotation ${safe(p.quote)} · Order Date ${safe(displayOrderDate(p.orderDate))} · ${same.length} item(s) · Completed ${same.filter(completed).length} · Pending ${same.filter(x=>!completed(x)).length}</td></tr>`} const state=wordStatus(p), statusClass=state==='Paid'?'ok':state.includes('Partial')?'part':'pending', hasCredit=db.payments.some(t=>t.workerId===p.workerId&&paymentCredit(t)>0); out+=`<tr class="${selected.has(p.id)?'selected':''}"><td data-col="Select"><input type="checkbox" class="row-check" data-id="${safe(p.id)}" ${selected.has(p.id)?'checked':''}></td><td data-col="RD No"><b>RD ${safe(p.rd)}</b></td><td data-col="Quotation No"><b>${safe(p.quote)}</b></td><td data-col="Order Date">${safe(displayOrderDate(p.orderDate))}</td><td data-col="Former / Mould"><div class="namecell">${kindChip(p)}<div class="text"><div class="clip" title="${safe(p.name)}">${safe(p.name)}</div><div class="subtle">${safe(p.kind)}</div></div></div></td><td data-col="Side">${safe(p.side)}</td><td data-col="Size">${safe(p.size)}</td><td data-col="Qty" class="right">${safe(p.qty)}</td><td data-col="D.O. / Date"><b>${safe(p.doNo||'—')}</b><div class="subtle">${safe(p.delDate||'—')}</div></td><td data-col="Production"><span class="tag ${completed(p)?'ok':'pending'}">${completed(p)?'Complete':'Pending'}</span>${p.kind==='Mould'?`<div class="subtle" style="margin-top:3px"><label><input type="checkbox" class="mould-finish" data-id="${safe(p.id)}" ${p.mouldDone?'checked':''}> Finished</label></div>`:''}</td><td data-col="Worker"><select class="worker-change" data-id="${safe(p.id)}">${workerOptions(p.workerId)}</select></td><td data-col="Rate Rs" class="right"><div class="rate-cell"><select class="rate-preset" data-id="${safe(p.id)}" aria-label="Quick rate preset"><option value="">Rate…</option>${(p.kind==='Mould'?[4000,5000,6000]:[3000,5000,7500]).map(v=>`<option value="${v}" ${Number(p.rate)===v?'selected':''}>${v.toLocaleString('en-US')}</option>`).join('')}</select><input class="rate" type="number" min="0" step="50" data-id="${safe(p.id)}" value="${p.rate||''}" aria-label="Custom rate"></div></td><td data-col="Cost" class="right">${fmt.format(totalCost(p))}</td><td data-col="Paid" class="right stronggreen">${fmt.format(paidFor(p))}</td><td data-col="Due" class="right strongamber">${fmt.format(dueFor(p))}</td><td data-col="Payment actions"><span class="tag ${statusClass}">${safe(state)}</span><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="btn sm" data-action="details" data-id="${safe(p.id)}">Payments</button><button class="btn sm primary" data-action="quickpay" data-id="${safe(p.id)}" ${hasCredit?'':'disabled'}>Apply credit</button></div></td></tr>` }
+ $('item-rows').innerHTML=out||'<tr><td colspan="16" class="empty">No items match the filters.</td></tr>' }
+function renderCredits(){const rows=db.payments.filter(t=>paymentCredit(t)>0);$('credit-rows').innerHTML=rows.map(t=>`<tr><td>${safe(wname(t.workerId))}</td><td><b>${safe(t.ref)}</b><div class="subtle">${safe(t.date)}</div></td><td class="right">${money(t.amount)}</td><td class="right strongamber">${money(paymentCredit(t))}</td><td><button class="btn sm primary" data-action="credit" data-id="${safe(t.id)}">Select items</button> <button class="btn sm success" data-action="whatsapp" data-id="${safe(t.id)}">WhatsApp</button></td></tr>`).join('')||'<tr><td class="empty" colspan="5">No unallocated worker credit.</td></tr>'}
+function renderHistory(){
+ $('history-rows').innerHTML=db.payments.map(t=>{const reversed=!!t.reversedAt;const used=paymentUsed(t);return `<tr style="${reversed?'opacity:.72;':''}"><td>${safe(t.date)}</td><td>${safe(wname(t.workerId))}</td><td><b>${safe(t.ref)}</b><div class="subtle">${safe(t.kind||'Production')}${reversed?' · REVERSED':''}</div></td><td class="history-items">${txSummary(t)}</td><td class="right">${money(t.amount)}${reversed?'<div class="tag pending">Reversed</div>':''}</td><td class="right">${money(used)}</td><td class="right strongamber">${money(paymentCredit(t))}</td><td style="min-width:220px;white-space:normal"><div style="display:flex;flex-wrap:wrap;gap:4px"><button class="btn sm" data-action="viewitems" data-id="${safe(t.id)}">View items</button> <button class="btn sm primary" data-action="allocate" data-id="${safe(t.id)}" ${reversed||paymentCredit(t)<=0?'disabled':''}>Select items</button> <button class="btn sm" data-action="receipt" data-id="${safe(t.id)}">Receipt</button> <button class="btn sm success" data-action="whatsapp" data-id="${safe(t.id)}">WhatsApp</button> <button class="btn sm warn" data-action="reverse" data-id="${safe(t.id)}" ${reversed?'disabled':''}>Reverse 🔒</button></div></td></tr>`}).join('')||'<tr><td class="empty" colspan="8">No payments recorded yet.</td></tr>';
+}
+function render(){renderFilters(); renderMetrics(); renderItems(); renderCredits(); renderHistory(); persist();}
+
+async function removeWorker(wid){
+ const w=worker(wid);if(!w||w.active===false)return;
+ const items=db.parts.filter(p=>p.workerId===wid);const payments=db.payments.filter(t=>t.workerId===wid);
+ const desc=`Remove ${w.name} from active workers? ${items.length} linked items and ${payments.length} historical bank payments. Historical payment records will be preserved, and unpaid/unallocated parts will become unassigned.`;
+ if(!(await themedConfirm('Remove Worker — Warning',desc,true)))return;
+ if(!(await authorizeSensitive('Remove Worker',desc)))return;
+ w.active=false;
+ for(const item of items){if(paidFor(item)<=0)item.workerId=''}
+ auditEvent('WORKER_REMOVED',{workerId:wid,workerName:w.name,linkedItems:items.length,bankPayments:payments.length});render();openWorkers();toast('Worker removed from active list; historical payments retained.');
+}
+async function reversePayment(txid){
+ const tx=payment(txid);if(!tx||tx.reversedAt)return;
+ const desc=`Reverse entire bank payment ${tx.ref} of ${money(tx.amount)} to ${wname(tx.workerId)}? All active item allocations on this bank payment will be reversed; history will remain visible.`;
+ if(!(await themedConfirm('Reverse Bank Payment',desc,true)))return;
+ const auth=await authorizeSensitive('Reverse Bank Payment',desc,true);if(!auth)return;
+ tx.reversedAt=new Date().toISOString();tx.reversalReason=auth.reason;
+ auditEvent('BANK_PAYMENT_REVERSED',{txId:tx.id,receiptNo:tx.ref,amount:tx.amount,reason:auth.reason});
+ closeModal();render();toast('Payment reversed. Original bank receipt retained in history.');
+}
+async function reverseAllocation(txid,allocationId){
+ const tx=payment(txid);const a=tx?.allocations?.find(x=>x.id===allocationId);
+ if(!tx||tx.reversedAt||!a||a.reversedAt)return;
+ const item=part(a.partId),desc=`Reverse ${money(a.amount)} allocated to RD ${item?.rd||'—'} / ${item?.name||'item'} from receipt ${tx.ref}? This restores the item due and available worker credit.`;
+ if(!(await themedConfirm('Reverse Item Allocation',desc,true)))return;
+ const auth=await authorizeSensitive('Reverse Item Allocation',desc,true);if(!auth)return;
+ a.reversedAt=new Date().toISOString();a.reversalReason=auth.reason;
+ auditEvent('ITEM_ALLOCATION_REVERSED',{txId:tx.id,allocationId:a.id,partId:a.partId,amount:a.amount,reason:auth.reason});
+ closeModal();render();toast('Allocation reversed. Amount returned to this worker credit.');
+}
+
+function openWorkers(){
+ const body=`<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end"><label style="flex:1;min-width:155px">Worker name<br><input id="worker-name" style="width:100%" placeholder="Worker name"></label><label style="flex:1;min-width:155px">WhatsApp phone<br><input id="worker-phone" style="width:100%" placeholder="07... or 94..."></label><button class="btn primary" id="worker-add">+ Add worker</button></div><div style="max-height:320px;overflow:auto;margin-top:9px"><table class="worker-table"><thead><tr><th>Worker / WhatsApp</th><th>Items</th><th>Cash paid</th><th>Free credit</th><th>Outstanding</th><th>Action</th></tr></thead><tbody>${db.workers.filter(w=>w.active!==false).map(w=>{const parts=activeParts().filter(p=>p.workerId===w.id), txs=db.payments.filter(t=>t.workerId===w.id && !t.reversedAt); return `<tr><td><b>${safe(w.name)}</b><div class="subtle">${safe(w.phone||'No phone')}</div></td><td>${parts.length}</td><td>${money(txs.reduce((s,t)=>s+Number(t.amount||0),0))}</td><td>${money(txs.reduce((s,t)=>s+paymentCredit(t),0))}</td><td>${money(parts.reduce((s,p)=>s+dueFor(p),0))}</td><td><button class="btn sm warn" data-remove="${safe(w.id)}">Remove 🔒</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No active workers. Historical payments are still preserved below.</td></tr>'}</tbody></table></div><div class="notice">Worker balances are read-only here. Use <b>Record Payment</b> on the main page to enter payments. Worker removal requires fresh offline password verification; historical bank records are retained.</div>`;
+ showModal('Workers & Personal Payments',body,[{label:'Close',click:closeModal}],true);
+ $('worker-add').onclick=()=>{const name=$('worker-name').value.trim(),phone=$('worker-phone').value.trim();if(!name)return toast('Enter a worker name.','error');if(db.workers.some(w=>norm(w.name)===norm(name))){toast('Worker already exists, including removed workers.','error');return}db.workers.push({id:uid(),name,phone,active:true});render();openWorkers();toast('Worker added.');};
+ $('modal-root').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeWorker(b.dataset.remove));
+}
+function chosenWorker(){const ids=[...selected].map(id=>part(id)?.workerId).filter(Boolean); return ids.length && ids.every(v=>v===ids[0])?ids[0]:'' }
+function paymentModal(mode='new',txId=null,workerId='',focusPartId=''){modalState={mode,txId,workerId,focusPartId,selection:new Set(mode==='new'?(focusPartId?[focusPartId]:[...selected]):(focusPartId?[focusPartId]:[])),amounts:{}}; const tx=txId?payment(txId):null; const wid=tx?.workerId||workerId||chosenWorker()||db.workers.find(w=>w.active!==false)?.id||''; if(!db.workers.length){toast('Add a worker first.','error'); return openWorkers()} const isCredit=mode==='credit'; const body=`<div class="fields"><label>Worker<select id="pm-worker" ${isCredit?'disabled':''}>${workerOptions(wid,false)}</select></label><label>${isCredit?'Original bank amount (Rs)':'Bank payment amount (Rs)'}<input id="pm-amount" type="number" min="0" step=".01" value="${isCredit?Number(tx.amount||0):''}" ${isCredit?'readonly':''} placeholder="50000"></label><label>Bank receipt no<input id="pm-ref" value="${safe(tx?.ref||'')}" ${isCredit?'readonly':''} placeholder="Bank reference"></label><label>Bank paid date<input id="pm-date" type="date" value="${safe(tx?.date||today())}" ${isCredit?'readonly':''}></label><label>Payment type<select id="pm-kind" ${isCredit?'disabled':''}><option ${tx?.kind==='Production payment'?'selected':''}>Production payment</option><option ${tx?.kind==='Worker advance'?'selected':''}>Worker advance</option><option ${tx?.kind==='Personal payment'?'selected':''}>Personal payment</option><option ${tx?.kind==='Loan'?'selected':''}>Loan</option><option ${tx?.kind==='Other'?'selected':''}>Other</option></select></label><label>Note (optional)<input id="pm-note" value="${safe(tx?.note||'')}" ${isCredit?'readonly':''} placeholder="Description"></label></div><div class="notice">${isCredit?`Already paid on ${safe(tx.date)} · Receipt ${safe(tx.ref)}. Choose unpaid items below to use part of the <b>${money(paymentCredit(tx))}</b> balance. This does NOT make another bank transfer.`:`Enter a bank payment only once. Select unpaid Formers / Moulds to allocate now, or leave all unchecked to keep the amount as worker credit for later.`}</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><h3 class="sectiontitle" style="flex:1">${focusPartId?'Select this worker’s unpaid items — focused on the chosen item':'Select this worker’s unpaid items — Pending + Complete'}</h3><input id="pm-search" placeholder="Search RD / former / D.O."><button class="btn sm" id="pm-auto">Auto fill selected</button><button class="btn sm" id="pm-clear">Clear</button></div><div id="pm-items" style="max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:7px"></div><div class="balance-row"><span>${isCredit?'Original bank paid':'Payment amount'}</span><b id="pm-total">—</b></div><div class="balance-row"><span>Existing allocations</span><b id="pm-existing">—</b></div><div class="balance-row"><span>New item allocations</span><b id="pm-new">—</b></div><div class="balance-row"><span>Still unallocated after saving</span><b id="pm-free" style="color:var(--warn)">—</b></div><div id="pm-warn"></div>`;
+ showModal(isCredit?'Allocate previously paid worker credit':'Record Bank Payment / Worker Advance', body,[{label:'Cancel',click:closeModal},{label:isCredit?'✓ Apply existing credit':'✓ Save bank payment',style:'success',click:savePaymentModal}], true);
+ $('pm-worker').onchange=()=>{modalState.selection=focusPartId?new Set([focusPartId]):new Set(); modalState.amounts={}; renderPaymentItems()}; $('pm-search').oninput=renderPaymentItems; $('pm-amount').oninput=paymentTotals; $('pm-auto').onclick=autoFillPayment; $('pm-clear').onclick=()=>{modalState.selection=focusPartId?new Set([focusPartId]):new Set(); modalState.amounts={}; renderPaymentItems()}; renderPaymentItems(); }
+function renderPaymentItems(){const wid=$('pm-worker').value, search=$('pm-search').value.trim().toLowerCase(); const items=activeParts().filter(p=>p.workerId===wid && dueFor(p)>0 && (!modalState.focusPartId || p.id===modalState.focusPartId || modalState.selection.has(p.id)) && [p.rd,p.quote,p.name,p.doNo,p.kind,p.side,p.size].join(' ').toLowerCase().includes(search)); $('pm-items').innerHTML=`<table class="alloc-table"><thead><tr><th>Pick</th><th>RD / Quotation / Item</th><th>Production</th><th>Outstanding</th><th>Allocate Rs</th></tr></thead><tbody>${items.map(p=>`<tr><td><input type="checkbox" class="pm-check" data-id="${safe(p.id)}" ${modalState.selection.has(p.id)?'checked':''}></td><td><b>RD ${safe(p.rd)}</b> / Q ${safe(p.quote)} · ${kindChip(p)} ${safe(p.name)}<div class="subtle">${safe(p.kind)} · ${safe(p.side)} · ${safe(p.size)} · D.O. ${safe(p.doNo||'—')}</div></td><td><span class="tag ${completed(p)?'ok':'pending'}">${completed(p)?'Complete':'Pending'}</span></td><td class="right">${money(dueFor(p))}</td><td><input type="number" class="pm-alloc" data-id="${safe(p.id)}" min="0" step=".01" value="${safe(modalState.amounts[p.id]||'')}" ${modalState.selection.has(p.id)?'':'disabled'}></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No unpaid items match. Fully paid items are hidden here.</td></tr>'}</tbody></table>`; $('pm-items').onchange=e=>{const cb=e.target.closest('.pm-check'); if(!cb) return; if(cb.checked) modalState.selection.add(cb.dataset.id); else {modalState.selection.delete(cb.dataset.id); delete modalState.amounts[cb.dataset.id]} renderPaymentItems()}; $('pm-items').oninput=e=>{const inp=e.target.closest('.pm-alloc'); if(!inp) return; modalState.amounts[inp.dataset.id]=inp.value; paymentTotals()}; paymentTotals() }
+function readAllocations(){return [...modalState.selection].map(id=>({part:part(id),amount:Number(modalState.amounts[id]||0)})).filter(x=>x.part && !x.part.archived && x.amount>0)}
+function autoFillPayment(){const tx=modalState.mode==='credit'?payment(modalState.txId):null; let remaining=modalState.mode==='credit'?paymentCredit(tx):Number($('pm-amount').value||0); activeParts().filter(p=>modalState.selection.has(p.id)).forEach(p=>{const amount=Math.max(0,Math.min(dueFor(p),remaining)); modalState.amounts[p.id]=amount>0?amount.toFixed(2):''; remaining-=amount}); renderPaymentItems() }
+function paymentTotals(){const tx=modalState.mode==='credit'?payment(modalState.txId):null; const total=modalState.mode==='credit'?Number(tx.amount||0):Number($('pm-amount').value||0); const existing=modalState.mode==='credit'?paymentUsed(tx):0; const rows=readAllocations(); const added=rows.reduce((s,r)=>s+r.amount,0); const free=total-existing-added; const warns=[]; rows.forEach(r=>{if(r.amount>dueFor(r.part)+0.001) warns.push(`RD ${r.part.rd} ${r.part.name}: allocation exceeds outstanding ${money(dueFor(r.part))}.`)}); if(free<0) warns.push('Selected allocations exceed available funds.'); if(free>0) warns.push(`${money(free)} will remain available as worker credit.`); $('pm-total').textContent=money(total); $('pm-existing').textContent=money(existing); $('pm-new').textContent=money(added); $('pm-free').textContent=money(Math.max(0,free)); $('pm-warn').innerHTML=warns.length?`<div class="warning">${warns.map(safe).join('<br>')}</div>`:'' }
+async function savePaymentModal(){const tx=modalState.mode==='credit'?payment(modalState.txId):null; const wid=modalState.mode==='credit'?tx.workerId:$('pm-worker').value; const amount=modalState.mode==='credit'?Number(tx.amount||0):Number($('pm-amount').value||0); const ref=modalState.mode==='credit'?tx.ref:$('pm-ref').value.trim(); const date=modalState.mode==='credit'?tx.date:$('pm-date').value; const kind=modalState.mode==='credit'?tx.kind:$('pm-kind').value; if(!worker(wid)||(!tx&&worker(wid).active===false)) return toast('Choose an active worker.','error'); if(modalState.mode!=='credit' && amount<=0) return; if(modalState.mode!=='credit'){ if(amount<=0 || !ref || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return toast('Enter amount, date and receipt no.','error'); if(db.payments.some(t=>norm(t.ref)===norm(ref))) return toast('This bank receipt is already recorded. Use Payment History to allocate it.','error') }
+ const rows=readAllocations(); const totalNew=rows.reduce((s,r)=>s+r.amount,0); if(modalState.mode==='credit' && totalNew<=0) return toast('Select at least one item and enter an allocation.','error'); if(rows.some(r=>r.part.workerId!==wid || r.amount>dueFor(r.part)+0.001)) return toast('Allocation exceeds item due or worker is different.','error'); if(totalNew+(tx?paymentUsed(tx):0)-amount>0.001) return toast('Cannot allocate more than the amount already paid.','error'); const unused=amount-(tx?paymentUsed(tx):0)-totalNew; if(unused>0 && !(await themedConfirm('Unallocated worker credit',`${money(unused)} will remain as available worker credit, not yet applied to any item. Continue?`)))return; const events=rows.map(r=>({id:uid(),partId:r.part.id,amount:Number(r.amount.toFixed(2)),allocatedAt:today()})); let stored; if(modalState.mode==='credit'){tx.allocations.push(...events); stored=tx; toast(`Allocated ${money(totalNew)} from ${ref}; available ${money(unused)}.`)} else {stored={id:uid(),workerId:wid,kind,date,ref,amount:Number(amount.toFixed(2)),note:$('pm-note').value.trim(),allocations:events}; db.payments.unshift(stored); toast(`Bank payment ${money(amount)} saved once. Allocated ${money(totalNew)}; free credit ${money(unused)}.`)} closeModal(); render(); if(events.length) showAllocationReceipt(stored,events) }
+
+function showPartPaymentOptions(pid){const p=part(pid);if(!p||p.archived)return toast('Archived historical items cannot receive new allocations.','error'); const txs=db.payments.filter(t=>t.workerId===p.workerId && paymentCredit(t)>0); if(!txs.length) return toast('No available worker credit for this worker.','error'); const body=`<div class="notice"><b>RD ${safe(p.rd)}</b> · ${kindChip(p)} ${safe(p.name)} · Due ${money(dueFor(p))}</div><div style="max-height:310px;overflow:auto"><table class="worker-table"><thead><tr><th>Receipt</th><th>Paid date</th><th class="right">Available</th><th>Action</th></tr></thead><tbody>${txs.map(tx=>`<tr><td><b>${safe(tx.ref)}</b><div class="subtle">${safe(tx.kind||'Production')}</div></td><td>${safe(tx.date)}</td><td class="right">${money(paymentCredit(tx))}</td><td><button class="btn sm primary" data-creditpick="${safe(tx.id)}">Use this credit</button></td></tr>`).join('')}</tbody></table></div>`; showModal('Apply existing credit to item', body,[{label:'Close',click:closeModal}], true); $('modal-root').querySelectorAll('[data-creditpick]').forEach(b=>b.onclick=()=>{const txid=b.dataset.creditpick; closeModal(); paymentModal('credit',txid,p.workerId,pid)}) }
+function showTxItems(txid){const tx=payment(txid); const rows=(tx.allocations||[]).map(a=>({a,p:part(a.partId)})); const body=`<div class="notice"><b>${safe(tx.ref)}</b> · ${safe(wname(tx.workerId))} · Bank paid ${money(tx.amount)} · Credit ${money(paymentCredit(tx))}</div><div style="max-height:360px;overflow:auto"><table class="worker-table"><thead><tr><th>Item</th><th>Allocation date</th><th class="right">Allocated</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${kindChip(r.p)}<b>RD ${safe(r.p?.rd||'—')}</b> · ${safe(r.p?.name||'—')}<div class="subtle">${safe(r.p?.kind||'')} · ${safe(r.p?.side||'—')} · ${safe(r.p?.size||'—')}</div></td><td>${safe(r.a.allocatedAt||tx.date)}</td><td class="right">${money(r.a.amount)}</td></tr>`).join('')||'<tr><td class="empty" colspan="3">No items allocated yet.</td></tr>'}</tbody></table></div>`; showModal('Allocated items · '+tx.ref, body,[{label:'Allocate more',style:'primary',click:()=>{closeModal();paymentModal('credit',tx.id)}},{label:'Receipt / WhatsApp',click:()=>showTransactionReceipt(tx)},{label:'Close',click:closeModal}],true) }
+function renderItemDetails(pid){const p=part(pid); const rows=db.payments.flatMap(tx=>(tx.allocations||[]).filter(a=>a.partId===pid).map(a=>({tx,a}))).sort((a,b)=>String(b.a.allocatedAt).localeCompare(String(a.a.allocatedAt))); const body=`<div class="notice"><b>RD ${safe(p.rd)} / Q ${safe(p.quote)}</b> · ${kindChip(p)} ${safe(p.name)} · ${safe(p.kind)} · ${safe(p.side)} ${safe(p.size)}<br>Worker: ${safe(wname(p.workerId))} · D.O. ${safe(p.doNo||'—')} · Production cost ${money(totalCost(p))} · Applied ${money(paidFor(p))} · Due ${money(dueFor(p))}</div><div style="max-height:360px;overflow:auto"><table class="worker-table"><thead><tr><th>Allocation date</th><th>Bank paid date</th><th>Bank receipt</th><th>Original bank paid</th><th>Applied to this item</th><th>Notification / Reversal</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${safe(r.a.allocatedAt||r.tx.date)}</td><td>${safe(r.tx.date)}</td><td>${safe(r.tx.ref)}</td><td>${money(r.tx.amount)}</td><td><b>${money(r.a.amount)}</b></td><td><button class="btn sm" data-event="${safe(r.tx.id)}|${safe(r.a.id)}">Receipt / WhatsApp</button> <button class="btn sm warn" data-reverse-allocation="${safe(r.tx.id)}|${safe(r.a.id)}" ${r.tx.reversedAt||r.a.reversedAt?'disabled':''}>Reverse 🔒</button>${r.tx.reversedAt||r.a.reversedAt?'<div class="subtle">Reversed</div>':''}</td></tr>`).join('')||'<tr><td class="empty" colspan="6">No payments have been allocated to this item.</td></tr>'}</tbody></table></div>`; showModal('Item payment history', body,[{label:'Apply existing credit',style:'primary',click:()=>{closeModal();showPartPaymentOptions(pid)}},{label:'Close',click:closeModal}], true); $('modal-root').querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{const [txid,aid]=b.dataset.event.split('|'); const tx=payment(txid); const ev=(tx.allocations||[]).find(a=>a.id===aid); if(tx&&ev) showAllocationReceipt(tx,[ev])}); $('modal-root').querySelectorAll('[data-reverse-allocation]').forEach(b=>b.onclick=()=>{const [txid,aid]=b.dataset.reverseAllocation.split('|');void reverseAllocation(txid,aid)}) }
+
+function textReceipt(tx,events=null){const w=worker(tx.workerId), list=events||tx.allocations||[], isAlloc=events!==null; const enLines=list.length?list.map(a=>{const p=part(a.partId); return `• RD ${p?.rd||'—'} / Q ${p?.quote||'—'} · ${p?.name||'Former/Mould'} (${p?.kind||'—'}, ${p?.side||'—'} ${p?.size||'—'}) — ${money(a.amount)}\n  Allocation Date: ${a.allocatedAt||tx.date}`}).join('\n'):'• No item allocated yet'; const siLines=list.length?list.map(a=>{const p=part(a.partId); return `• RD ${p?.rd||'—'} / Q ${p?.quote||'—'} · ${p?.name||'Former/Mould'} (${p?.kind||'—'}, ${p?.side||'—'} ${p?.size||'—'}) — ${money(a.amount)}\n  වෙන් කළ දිනය: ${a.allocatedAt||tx.date}`}).join('\n'):'• තවම කිසිදු අයිටමයකට වෙන් කර නැත';
+return `*SFW 2.0 — Worker Payment Receipt*\nWorker: ${w?.name||'—'}\nBank Paid Date: ${tx.date}\nBank Reference: ${tx.ref}\n${tx.reversedAt?'STATUS: REVERSED — '+tx.reversalReason+'\n':''}Payment Type: ${tx.kind||'Production payment'}\nTotal bank paid: ${money(tx.amount)}\n\n${isAlloc?'Allocated to items:':'Allocated items / selected items:'}\n${enLines}\n\n${isAlloc?'Allocated in this action: '+money(list.reduce((s,a)=>s+Number(a.amount||0),0))+'\n':''}Unallocated balance: ${money(paymentCredit(tx))}\n\nRecord only; verify actual bank transfer. — VibeX App Solutions\n\n*SFW 2.0 — සේවක ගෙවීම් රිසිට්*\nසේවකයා: ${w?.name||'—'}\nබැංකුවෙන් ගෙවූ දිනය: ${tx.date}\nබැංකු රිසිට් / Reference අංකය: ${tx.ref}\nගෙවීම් වර්ගය: ${tx.kind||'Production payment'}\nබැංකුවෙන් ගෙවූ මුළු මුදල: ${money(tx.amount)}\n\n${isAlloc?'අයිටම් වෙත වෙන් කළ මුදල්:':'තෝරාගත් අයිටම් වෙත ගෙවීම් / වෙන්කිරීම්:'}\n${siLines}\n\n${isAlloc?'මෙම අවස්ථාවේ වෙන් කළ මුදල: '+money(list.reduce((s,a)=>s+Number(a.amount||0),0))+'\n':''}තවම වෙන් නොකළ ඉතිරි මුදල: ${money(paymentCredit(tx))}\n\nමෙය වාර්තා කිරීම සඳහා පමණි. සැබෑ බැංකු මාරුව තහවුරු කරගන්න. — VibeX App Solutions` }
+function receiptHTML(tx,events=null){const list=events||tx.allocations||[], isAlloc=events!==null; return `<div class="receipt" id="receipt-content"><small style="color:#46657c">SFW 2.0 · VibeX App Solutions · DEMO</small><h2>${isAlloc?'Payment Allocation Receipt / ගෙවීම් වෙන්කිරීම':'Worker Payment Receipt / සේවක ගෙවීම් රිසිට්'}</h2><div><b>Worker:</b> ${safe(wname(tx.workerId))}<br><b>Bank Paid Date:</b> ${safe(tx.date)}<br><b>Bank Reference:</b> ${safe(tx.ref)}<br><b>Total bank paid:</b> ${money(tx.amount)}${tx.reversedAt?'<br><b style="color:var(--danger)">REVERSED: '+safe(tx.reversalReason||'—')+'</b>':''}</div><table><thead><tr><th>RD / Item · Allocation date</th><th>Allocated</th></tr></thead><tbody>${list.map(a=>{const p=part(a.partId); return `<tr><td><b>RD ${safe(p?.rd||'—')}</b> / Q ${safe(p?.quote||'—')} · ${safe(p?.name||'—')}<div class="subtle">${safe(p?.kind||'')} · ${safe(p?.side||'—')} ${safe(p?.size||'—')} · ${safe(a.allocatedAt||tx.date)}</div></td><td>${money(a.amount)}</td></tr>`}).join('')||'<tr><td>No items allocated / තවම වෙන්කර නැත</td><td>—</td></tr>'}</tbody></table><div class="sum">${isAlloc?'Allocated in this record':'Original Bank Paid'}: ${money(isAlloc?list.reduce((s,a)=>s+Number(a.amount||0),0):tx.amount)}</div><p style="margin-top:8px">Available worker credit / ඉතිරි මුදල: <b>${money(paymentCredit(tx))}</b></p><p class="subtle" style="margin-top:10px">${isAlloc?'Existing bank payment allocated to parts — not a new transfer.':'Payment record only — verify bank statement.'}</p></div>` }
+function copyText(text){navigator.clipboard?.writeText(text).then(()=>toast('Bilingual message copied.')).catch(()=>{const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Message copied.');})}
+function openWhatsApp(tx,events=null){let phone=String(worker(tx.workerId)?.phone||'').replace(/\D/g,''); if(phone.startsWith('0')&&phone.length===10) phone='94'+phone.slice(1); if(phone.length===9) phone='94'+phone; window.open(`https://wa.me/${phone}?text=${encodeURIComponent(textReceipt(tx,events))}`,'_blank','noopener,noreferrer'); toast('WhatsApp message prepared. Press Send manually.') }
+function downloadReceiptPNG(tx,events=null){const lines=textReceipt(tx,events).replace(/\*/g,'').split('\n'); const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d'); canvas.width=1160; const lh=35; canvas.height=Math.max(650, lines.length*lh+150); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle='#0c3453'; ctx.fillRect(0,0,canvas.width,85); ctx.fillStyle='#fff'; ctx.font='bold 32px Arial'; ctx.fillText('SFW 2.0 — Worker Payment Receipt',40,54); ctx.fillStyle='#15394e'; ctx.font='22px Arial'; let y=125; lines.forEach(line=>{ctx.fillText(line.slice(0,120),40,y,canvas.width-80); y+=lh}); const a=document.createElement('a'); a.download=`SFW_${tx.ref.replace(/[^\w-]/g,'_')}_receipt.png`; a.href=canvas.toDataURL('image/png'); a.click(); toast('Receipt PNG downloaded.') }
+function showAllocationReceipt(tx,events=null){const body=receiptHTML(tx,events)+`<div class="notice">WhatsApp message is now shown in English first and Sinhala below. Select the worker in WhatsApp and press Send manually. To attach the receipt, use Download PNG or Print / Save PDF.</div>`; showModal('Receipt / WhatsApp', body,[{label:'Print / Save PDF',click:()=>window.print()},{label:'Download PNG',click:()=>downloadReceiptPNG(tx,events)},{label:'Copy message',click:()=>copyText(textReceipt(tx,events))},{label:'WhatsApp',style:'success',click:()=>openWhatsApp(tx,events)},{label:'Close',click:closeModal}], true) }
+function showTransactionReceipt(tx){showModal('Payment History · Receipt '+tx.ref, receiptHTML(tx)+`<div class="notice">Use <b>Select items</b> if you want to allocate the remaining credit to unpaid items. Bank amount is counted once.</div>`, [{label:'View items',click:()=>showTxItems(tx.id)},{label:'Select items',style:'primary',click:()=>{if(tx.reversedAt||paymentCredit(tx)<=0) return toast('No available worker credit.','error'); closeModal(); paymentModal('credit',tx.id)}},{label:'Print / Save PDF',click:()=>window.print()},{label:'Download PNG',click:()=>downloadReceiptPNG(tx)},{label:'Copy message',click:()=>copyText(textReceipt(tx))},{label:'WhatsApp',style:'success',click:()=>openWhatsApp(tx)},{label:'Reverse Payment 🔒',style:'warn',click:()=>void reversePayment(tx.id)},{label:'Close',click:closeModal}], true) }
+
+const reportRow=(cells,cls='')=>`<tr class="${cls}">${cells.map((c,i)=>`<td class="${typeof c==='number'?'num':''}">${typeof c==='number'?money(c):safe(c)}</td>`).join('')}</tr>`;
+const reportHeading=(title,description,details,headers,body,footer='')=>`<div class="report-page"><small>SFW 2.0 · VibeX App Solutions · Worker Production & Payments</small><h2>${safe(title)}</h2><div class="subtle">Generated ${safe(new Date().toLocaleString('en-GB'))} · ${safe(description)}</div><div class="report-summary">${details.map(([k,v])=>`<span>${safe(k)}: <b>${typeof v==='number'?money(v):safe(v)}</b></span>`).join('')}</div><table><thead><tr>${headers.map(h=>`<th>${safe(h)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table><p class="report-foot">${safe(footer||'Bank transfers are records entered in this demo, not independently verified. A bank payment may fund more than one RD job.')} · No changes made to Main SFW.</p></div>`;
+function buildJobReport(jobKey){const ps=activeParts().filter(p=>p.rd+'|'+p.quote===jobKey),[rd,quote]=jobKey.split('|'); const total=ps.reduce((s,p)=>s+totalCost(p),0),paid=ps.reduce((s,p)=>s+paidFor(p),0);
+ const itemRows=ps.map(p=>reportRow([`RD ${p.rd} · ${p.kind} · ${p.name}`,displayOrderDate(p.orderDate),p.side,p.size,String(p.qty),totalCost(p),wname(p.workerId),completed(p)?'Complete':'Pending',paidFor(p),dueFor(p)] )).join('');
+ const allocations=db.payments.flatMap(tx=>(tx.allocations||[]).filter(a=>ps.some(p=>p.id===a.partId)).map(a=>({tx,a,p:part(a.partId)})));
+ const ledger=allocations.map(({tx,a,p})=>reportRow([`${p.kind} · ${p.name}`,displayOrderDate(p.orderDate),p.side,tx.ref,tx.date,a.allocatedAt||tx.date,wname(tx.workerId),a.amount,tx.reversedAt||a.reversedAt?'REVERSED':'Applied'])).join('');
+ return reportHeading(`RD ${rd} / Quotation ${quote} — Job Payments`,'Job-specific production costs and allocations',[['Production cost',total],['Applied to this job',paid],['Due',total-paid],['Items',String(ps.length)]],['Item','Order Date','Side','Size','Qty','Cost','Worker','Production','Applied','Due'],itemRows)+`<div class="report-page"><h3 class="sectiontitle">Item Payment Allocations · Receipt Details</h3><table><thead><tr>${['Item','Order Date','Side','Bank receipt','Bank paid date','Allocated date','Worker','Allocated Rs','Status'].map(h=>`<th>${safe(h)}</th>`).join('')}</tr></thead><tbody>${ledger||'<tr><td colspan="9">No allocations.</td></tr>'}</tbody></table></div>`;
+}
+function buildBankReport(tx){const list=(tx.allocations||[]).map(a=>({a,p:part(a.partId)}));const body=list.map(({a,p})=>reportRow([`RD ${p?.rd||'—'}`,`Q ${p?.quote||'—'}`,`${p?.kind||'—'} · ${p?.name||'—'} · Ordered ${displayOrderDate(p?.orderDate)}`,p?.side||'—',p?.size||'—',a.allocatedAt||tx.date,a.amount,tx.reversedAt||a.reversedAt?'REVERSED':'Applied'])).join('');
+ return reportHeading(`Bank Payment · ${tx.ref}`,`Bank paid ${tx.date} · ${wname(tx.workerId)} · ${tx.kind||'Payment'}`,[['Original bank payment',tx.amount],['Active allocations',paymentUsed(tx)],['Available credit',paymentCredit(tx)],['Status',tx.reversedAt?'REVERSED':'Active']],['RD','Quotation','Item','Side','Size','Allocation date','Amount','Status'],body||'<tr><td colspan="8">No item allocations yet.</td></tr>',tx.reversedAt?'Payment reversed: '+(tx.reversalReason||''):'Includes all RD jobs funded by this one bank payment.');
+}
+function buildMonthReport(from,to){const txs=db.payments.filter(t=>t.date?.slice(0,7)>=from&&t.date?.slice(0,7)<=to).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const bank=txs.filter(t=>!t.reversedAt).reduce((s,t)=>s+Number(t.amount||0),0),allocated=txs.reduce((s,t)=>s+paymentUsed(t),0),remaining=txs.reduce((s,t)=>s+paymentCredit(t),0);
+ const body=txs.flatMap(t=>{const rows=(t.allocations||[]).map(a=>{const p=part(a.partId);return reportRow([t.date,t.ref,wname(t.workerId),`RD ${p?.rd||'—'} / Q ${p?.quote||'—'}`,displayOrderDate(p?.orderDate),`${p?.kind||'—'} · ${p?.name||'—'}`,a.allocatedAt||t.date,a.amount,t.reversedAt||a.reversedAt?'REVERSED':'Applied'])});return rows.length?rows:[reportRow([t.date,t.ref,wname(t.workerId),'—','—','Unallocated worker credit',t.date,0,t.reversedAt?'REVERSED':'Unallocated'])]}).join('');
+ return reportHeading(`Monthly Payments · ${from} to ${to}`,'Grouped by original bank payment date; allocation date is shown separately',[['Active bank paid',bank],['Allocated',allocated],['Available credit',remaining],['Bank receipts',String(txs.length)]],['Bank date','Receipt','Worker','RD / Quotation','Order Date','Item','Alloc. date','Allocated Rs','Status'],body||'<tr><td colspan="9">No bank receipts in the selected months.</td></tr>','Month membership is based on original bank date, not allocation date. Reversed payments are excluded from totals.');
+}
+// Step 62.7: an RD selection report retains order dates and all receipt links.
+function buildSelectedJobsReport(keys){
+ const wanted=new Set(keys),ps=activeParts().filter(p=>wanted.has(p.rd+'|'+p.quote));
+ const ordered=[...ps].sort((a,b)=>String(b.orderDate||'').localeCompare(String(a.orderDate||''))||(a.rd+'|'+a.quote).localeCompare(b.rd+'|'+b.quote,undefined,{numeric:true}));
+ const rows=ordered.map(p=>reportRow([`RD ${p.rd} / Q ${p.quote}`,displayOrderDate(p.orderDate),p.kind+' · '+p.name,p.side,p.size,p.qty,wname(p.workerId),totalCost(p),paidFor(p),dueFor(p)])).join('');
+ const activeAllocations=db.payments.flatMap(tx=>(tx.allocations||[]).filter(a=>{
+   const pp=part(a.partId);return pp&&!pp.archived&&wanted.has(pp.rd+'|'+pp.quote);
+ }).map(a=>({tx,a,p:part(a.partId)})));
+ const led=activeAllocations.sort((a,b)=>String(b.tx.date).localeCompare(String(a.tx.date))).map(({tx,a,p})=>reportRow([`RD ${p.rd} / Q ${p.quote}`,displayOrderDate(p.orderDate),tx.date,tx.ref,wname(tx.workerId),p.kind+' · '+p.name,a.amount,tx.reversedAt||a.reversedAt?'REVERSED':'Applied'])).join('');
+ const cost=ordered.reduce((v,p)=>v+totalCost(p),0),paid=ordered.reduce((v,p)=>v+paidFor(p),0);
+ return reportHeading(`Selected RD Jobs — Worker Payments`,'Multiple selected quotation jobs; original bank receipts listed below',[["Jobs",String(wanted.size)],["Parts",String(ordered.length)],["Total cost",cost],["Applied",paid],["Due",Math.max(0,cost-paid)]],['RD / Quotation','Order Date','Former / Mould','Side','Size','Qty','Worker','Cost','Applied','Due'],rows||'<tr><td colspan="10">No items in selected jobs.</td></tr>')+
+ `<div class="report-page"><h3 class="sectiontitle">Payment History · Selected Jobs</h3><table><thead><tr>${['RD / Quotation','Order Date','Bank Date','Receipt','Worker','Item','Allocated Rs','Status'].map(x=>`<th>${safe(x)}</th>`).join('')}</tr></thead><tbody>${led||'<tr><td colspan="8">No allocations for the selected jobs.</td></tr>'}</tbody></table></div>`;
+}
+function buildOrderMonthReport(from,to){
+ const ps=activeParts().filter(p=>String(p.orderDate||'').slice(0,7)>=from&&String(p.orderDate||'').slice(0,7)<=to);
+ const wanted=new Set(ps.map(p=>p.id));
+ const ordered=[...ps].sort((a,b)=>String(b.orderDate||'').localeCompare(String(a.orderDate||'')));
+ const cost=ps.reduce((a,p)=>a+totalCost(p),0),applied=ps.reduce((a,p)=>a+paidFor(p),0);
+ const list=ordered.map(p=>reportRow([`RD ${p.rd} / Q ${p.quote}`,displayOrderDate(p.orderDate),p.kind+' · '+p.name,p.side,p.size,wname(p.workerId),totalCost(p),paidFor(p),dueFor(p)])).join('');
+ // Keep bank receipt references even when the payment was recorded in a later
+ // month. This is an Order-Month report, not a Bank-Date report.
+ const ledger=db.payments.flatMap(tx=>(tx.allocations||[]).filter(a=>wanted.has(a.partId)).map(a=>({tx,a,p:part(a.partId)})));
+ const receipts=ledger.sort((a,b)=>String(b.tx.date).localeCompare(String(a.tx.date))).map(({tx,a,p})=>reportRow([`RD ${p.rd} / Q ${p.quote}`,displayOrderDate(p.orderDate),tx.ref,tx.date,wname(tx.workerId),p.kind+' · '+p.name,a.amount,tx.reversedAt||a.reversedAt?'REVERSED':'Applied'])).join('');
+ return reportHeading(`Orders by Month · ${from} to ${to}`,'Filtered by original quotation order date, including jobs without a bank payment',[["Jobs",String(new Set(ps.map(p=>p.rd+'|'+p.quote)).size)],["Production cost",cost],["Allocated",applied],["Due",Math.max(0,cost-applied)]],['RD / Quotation','Order Date','Former / Mould','Side','Size','Worker','Cost','Applied','Due'],list||'<tr><td colspan="9">No jobs were ordered in these months.</td></tr>','Bank payments and allocation amounts come from preserved Worker Payment History.')+
+ `<div class="report-page"><h3 class="sectiontitle">Related Bank Receipts · Allocations</h3><table><thead><tr>${['RD / Quotation','Order Date','Bank Receipt','Bank Paid Date','Worker','Item','Allocated Rs','Status'].map(x=>`<th>${safe(x)}</th>`).join('')}</tr></thead><tbody>${receipts||'<tr><td colspan="8">No bank allocations for these orders.</td></tr>'}</tbody></table></div>`;
+}
+let reportChoice={type:'jobs',job:'',selectedJobs:[],bank:'',from:'',to:'',basis:'bank'};
+function openReportChooser(){
+ const opts=jobs(), jobOpts=opts.map(v=>`<option value="${safe(v)}">RD ${safe(v.replace('|',' / Q '))} · ${safe(displayOrderDate(jobDate(v)))}</option>`).join('');
+ const bankOpts=db.payments.map(tx=>`<option value="${safe(tx.id)}">${safe(tx.ref)} · ${safe(wname(tx.workerId))} · ${safe(tx.date)}</option>`).join('');
+ const ym=today().slice(0,7),chosen=new Set(reportChoice.selectedJobs.length?reportChoice.selectedJobs:opts);
+ const multi=opts.map(key=>`<label class="rp-job-choice"><input type="checkbox" class="rp-job-check" value="${safe(key)}" ${chosen.has(key)?'checked':''}><span>RD ${safe(key.replace('|',' / Q '))} <small>Order ${safe(displayOrderDate(jobDate(key)))}</small></span></label>`).join('');
+ const body=`<div class="fields rp-fields"><label>Report type<select id="rp-type"><option value="jobs">Selected RD Jobs (multiple)</option><option value="job">One RD Job</option><option value="bank">One Bank Payment (all related jobs)</option><option value="month">Month to month</option></select></label><label id="rp-job-wrap" class="hide">Job<select id="rp-job">${jobOpts}</select></label><label id="rp-bank-wrap" class="hide">Bank payment<select id="rp-bank">${bankOpts}</select></label><label id="rp-from-wrap" class="hide">From month<input id="rp-from" type="month" value="${safe(reportChoice.from||ym)}"></label><label id="rp-to-wrap" class="hide">To month<input id="rp-to" type="month" value="${safe(reportChoice.to||ym)}"></label><label id="rp-basis-wrap" class="hide">Select month by<select id="rp-basis"><option value="bank">Bank payment date</option><option value="order">Quotation order date</option></select></label></div>
+ <section id="rp-jobs-wrap" class="rp-job-chooser"><div class="rp-job-toolbar"><b>Select RD Jobs to print</b><span><button type="button" class="btn sm" id="rp-select-all">All</button> <button type="button" class="btn sm" id="rp-select-none">Clear</button></span></div><div class="rp-job-checks">${multi||'<p>No saved RD jobs available.</p>'}</div></section>
+ <div class="notice">Preview A4 before printing. Month range uses <b>Bank payment date</b> or <b>Quotation order date</b> as selected. One bank receipt may cover several jobs; its total is not counted twice.</div>`;
+ showModal('A4 Payment Reports — Choose Jobs or Date Range',body,[{label:'Cancel',click:closeModal},{label:'Preview Report',style:'primary',click:()=>{
+   const type=$('rp-type').value,job=$('rp-job').value,bank=$('rp-bank').value,from=$('rp-from').value,to=$('rp-to').value,basis=$('rp-basis').value;
+   const keys=[...document.querySelectorAll('#rp-jobs-wrap input.rp-job-check:checked')].map(e=>e.value);
+   if(type==='month'&&(!from||!to||from>to)){toast('Enter a valid From/To month range.','error');return}
+   if(type==='jobs'&&!keys.length){toast('Select one or more RD jobs.','error');return}
+   if(type==='job'&&!job){toast('No job available for report.','error');return}
+   if(type==='bank'&&!bank){toast('No bank receipt available.','error');return}
+   reportChoice={type,job,selectedJobs:keys,bank,from,to,basis};
+   const html=type==='jobs'?buildSelectedJobsReport(keys):type==='job'?buildJobReport(job):type==='bank'?buildBankReport(payment(bank)):basis==='order'?buildOrderMonthReport(from,to):buildMonthReport(from,to);
+   openReportPreview(html);
+ }}],true);
+ $('rp-type').value=reportChoice.type;
+ if([...$('rp-job').options].some(x=>x.value===reportChoice.job))$('rp-job').value=reportChoice.job;
+ if([...$('rp-bank').options].some(x=>x.value===reportChoice.bank))$('rp-bank').value=reportChoice.bank;
+ $('rp-basis').value=reportChoice.basis;
+ const updateType=()=>{
+  const type=$('rp-type').value;
+  ['job','bank','from','to','basis'].forEach(k=>$('rp-'+k+'-wrap').classList.toggle('hide',!(type==='job'?k==='job':type==='bank'?k==='bank':type==='month'?['from','to','basis'].includes(k):false)));
+  $('rp-jobs-wrap').classList.toggle('hide',type!=='jobs');
+ };
+ $('rp-type').onchange=updateType;
+ $('rp-select-all').onclick=()=>document.querySelectorAll('#rp-jobs-wrap input.rp-job-check').forEach(e=>e.checked=true);
+ $('rp-select-none').onclick=()=>document.querySelectorAll('#rp-jobs-wrap input.rp-job-check').forEach(e=>e.checked=false);
+ updateType();
+}
+function openReportPreview(html){showModal('A4 Print Preview',html,[{label:'Back to report options',click:openReportChooser},{label:'Print A4 / Save PDF',style:'success',click:()=>window.print()},{label:'Close',click:closeModal}]);}
+
+function exportDemo(){const json=JSON.stringify({format:'SFW-WorkerPayments-Integrated-V1', exportedAt:new Date().toISOString(), data:db},null,2); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([json],{type:'application/json'})); a.download='SFW_Worker_Payments_'+today()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2500); toast('Demo JSON backup exported.') }
+function importJobs(input,{allowEmpty=false}={}){if(!input||typeof input!=='object'||Array.isArray(input)) throw Error('Not a valid SFW backup'); let src=[]; if(input.backupVersion===2 || ('savedDrafts' in input && 'autoDrafts' in input)){Object.entries(input.autoDrafts||{}).forEach(([key,data])=>{if(data&&typeof data==='object') src.push({key,data,auto:true})}); Object.entries(input.savedDrafts||{}).forEach(([key,data])=>{if(data&&typeof data==='object') src.push({key,data,auto:false})})} else {Object.entries(input).forEach(([key,data])=>{if(data&&typeof data==='object') src.push({key,data,auto:false})})}
+ const docs=new Map(); src.forEach(x=>{const d=x.data; if(!Array.isArray(d.items)&&!Array.isArray(d.mouldItems)) return; const rd=norm(d.rdno), q=norm(d.qno), type=norm(d.docType)==='INVOICE'?'INVOICE':'QUOTATION', key=rd&&q?`${rd}|${q}|${type}`:`${type}|${x.key}`; const old=docs.get(key); if(!old || (!x.auto && old.auto)) docs.set(key,x)});
+ const jobs=new Map(); docs.forEach((x,key)=>{const d=x.data, rd=norm(d.rdno), q=norm(d.qno), k=rd&&q?`${rd}|${q}`:`KEY|${key}`, type=norm(d.docType)==='INVOICE'?'INVOICE':'QUOTATION'; const row=jobs.get(k)||{}; row[type]=x; jobs.set(k,row)});
+ const all=[]; jobs.forEach((j,key)=>{const d=(j.QUOTATION||j.INVOICE).data; const addLine=(baseId,p,kind,side)=>{if(!String(p?.desc||'').trim()) return; const qty=Number(p.qty); if(!(qty>0&&Number.isFinite(qty))) return; all.push({id:baseId+(side&&side!=='—'?'-'+side:''), rd:String(d.rdno||'—'), quote:String(d.qno||'—'), orderDate:String(d.date||''), name:String(p.desc), kind, size:String(p.size||'—'), side:side||'—', qty, doNo:String(p.doNo||''), delDate:String(p.delDate||''), deliveryConfirmed:kind==='Former'?(p.deliveryConfirmed===undefined?null:!!p.deliveryConfirmed):null, workerId:'', rate:0, mouldDone:false})}; const add=(p,kind,i)=>{const baseId=`${key}|${kind}|${i}`; if(p.l&&p.r){addLine(baseId,p,kind,'L'); addLine(baseId,p,kind,'R')} else if(p.l){addLine(baseId,p,kind,'L')} else if(p.r){addLine(baseId,p,kind,'R')} else addLine(baseId,p,kind,'—')}; (d.items||[]).forEach((p,i)=>add(p,'Former',i)); (d.mouldItems||[]).forEach((p,i)=>add(p,'Mould',i)) }); if(!all.length&&!allowEmpty) throw Error('No Former/Mould item lines found'); return all }
+async function importFile(file){
+ if(!file)return;
+ try{
+  const x=JSON.parse(await file.text());
+  if(['SFW-WorkerPayments-Integrated-V1','SFW-WorkerPayments-Demo-V5','SFW-WorkerPayments-Demo-V4','SFW-WorkerPayments-Demo-V5.1'].includes(x.format)&&valid(x.data)){
+   if(await themedConfirm('Restore Worker Payments Backup','Restoring this backup replaces all current demo records. Main SFW records are not changed.',true)){
+    if(db.payments.length&&!(await authorizeSensitive('Restore Demo Backup','Replacing existing payment records requires offline password.')))return;
+    try{localStorage.setItem(PREIMPORT_SNAPSHOT_KEY,JSON.stringify(db))}catch{await themedAlert('Backup needed','Recovery snapshot failed to save. Use Backup Demo before restoring.');return}
+    db=migrate(x.data);selected.clear();render();toast('Demo data restored.');
+   }
+  }else{
+   const parts=importJobs(x);
+   await applyQuotationImport(parts,'Imported SFW backup: '+file.name);
+  }
+ }catch(e){toast('Import failed: '+e.message,'error')}
+}
+async function readSameOrigin(){
+ try{
+  const src={backupVersion:2,savedDrafts:JSON.parse(localStorage.getItem('sfg_all_drafts')||'{}'),autoDrafts:JSON.parse(localStorage.getItem('sfg_auto_drafts_v1')||'{}')};
+  const parts=importJobs(src);
+  await applyQuotationImport(parts,'SFW same-site saved quotations');
+ }catch(e){toast('Same-site import failed: '+e.message,'error')}
+}
+
+
+// Integrated Step 61: read main SFW saved quotation records, never import sample data.
+// This operation does not write to the main quotation storage.
+let lastMainSignature='';
+// Step 62.5: Main SFW is authoritative. In the integrated iframe, request an
+// explicit same-origin snapshot from the parent instead of relying on an iframe
+// storage view. This also makes a forced Sync Quotations button truly refresh.
+// A stale deletion tombstone must not hide a newly saved job that reused its key.
+function mainDraftSnapshot(){
+ const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}};
+ const savedDrafts=read('sfg_all_drafts');
+ const autoDrafts=read('sfg_auto_drafts_v1');
+ // Align this fallback with the main Job Tracker and the parent bridge.
+ // Historical hidden/tombstone entries are not authoritative over live drafts.
+ const current=src=>Object.fromEntries(Object.entries(src).filter(([,d])=>
+   d&&typeof d==='object'&&!Array.isArray(d)));
+ return {backupVersion:2,savedDrafts:current(savedDrafts),autoDrafts:current(autoDrafts)};
+}
+let awaitingMainSnapshot=false, mainSnapshotTimeout=null;
+function requestMainSnapshot(silent){
+ const mainWindow=window.parent!==window?window.parent:(window.opener&&!window.opener.closed?window.opener:null);
+ if(!mainWindow)return false;
+ try{
+  awaitingMainSnapshot=true;
+  mainWindow.postMessage({type:'SFW_WORKER_REQUEST_QUOTES',silent:!!silent},location.origin);
+  if(!silent){
+   clearTimeout(mainSnapshotTimeout);
+   mainSnapshotTimeout=setTimeout(()=>{
+    if(!awaitingMainSnapshot)return;
+    awaitingMainSnapshot=false;
+    void themedAlert('Main SFW Sync connection unavailable','The main SFW page did not respond to Sync Quotations. Reload the updated main Web App, then open Worker Payments and retry. Your worker/payment history has not been changed.');
+   },5000);
+  }
+  return true;
+ }catch(error){awaitingMainSnapshot=false;console.warn('SFW parent sync request:',error);return false;}
+}
+async function syncMainJobs({force=false,silent=false,snapshot=null}={}){
+ if(silent && document.querySelector('#modal-root .modal'))return;
+ if(!snapshot && requestMainSnapshot(silent))return;
+ try{
+  const current=snapshot||mainDraftSnapshot();
+  if(!current || current.backupVersion!==2 || !current.savedDrafts || !current.autoDrafts)throw Error('Main SFW document snapshot is invalid. No records were changed.');
+  const signature=JSON.stringify(current);
+  if(!force && signature===lastMainSignature)return;
+  const sourceDocs=Object.keys(current.savedDrafts).length+Object.keys(current.autoDrafts).length;
+  // Never archive paid production items if the parent knows there are jobs but
+  // the snapshot arrived empty (mixed versions, cache or a broken data bridge).
+  if(Number(current.expectedJobs)>0 && sourceDocs===0){
+    if(!silent)await themedAlert('Quotation sync source mismatch',`${current.expectedJobs} jobs exist in the Main Job Tracker, but no saved quotation documents were transferred. Sync was blocked; Worker Payments remain untouched. Reload the updated main app and retry.`);
+    return;
+  }
+  const incoming=importJobs(current,{allowEmpty:true});
+  // A source containing documents but no recognizable item lines probably means
+  // an unsupported form or empty Qty/Description, not a deletion of all work.
+  // Never archive the active financial allocations solely on such an import.
+  if(sourceDocs>0 && !incoming.length){
+    if(!silent)await themedAlert('Saved jobs found but no production items',`${sourceDocs} Main SFW document(s) were found, but no Former or Mould lines with both Description and Qty > 0 could be read. Check the saved items and use Sync Quotations again. Worker payment records were not changed.`);
+    return;
+  }
+  const plan=mergeImportedParts(incoming);
+  const activeChanged=activeParts().length!==plan.active ||
+    db.parts.length!==plan.result.length ||
+    plan.fresh>0 || plan.semantic>0 ||
+    activeParts().some(p=>!plan.result.some(n=>!n.archived&&n.id===p.id));
+  if(!silent && plan.linkedArchived && incoming.length){
+   const ok=await themedConfirm('Some paid items have changed',`${plan.linkedArchived} previous paid item(s) no longer match the current quotation source. They will be archived with their payment history. Continue?`);
+   if(!ok)return;
+  }
+  if(activeChanged){
+   try{localStorage.setItem(PREIMPORT_SNAPSHOT_KEY,JSON.stringify(db));}
+   catch(e){await themedAlert('Backup needed','Unable to preserve pre-sync recovery snapshot. Export a Worker Payments backup.');return;}
+  }
+  db.parts=plan.result;
+  db.sourceName=incoming.length?'Main SFW · '+sourceDocs+' saved/auto quotation documents':'Main SFW · No current Former/Mould quotation items';
+  db.sourceDate=today();lastMainSignature=signature;selected.clear();render();
+  if(!silent)toast(incoming.length
+    ?`${plan.active} current item(s) synced from ${sourceDocs} Main SFW document(s) · ${plan.archived} archived; payments preserved.`
+    :`Quotation sync complete: 0 current items. ${plan.archived} older item(s) archived; previous payments preserved.`);
+ }catch(e){if(!silent)await themedAlert('Quotation sync could not finish',String(e.message||e));else console.warn('SFW payments sync:',e)}
+}
+window.SFWWorkerPaymentsIntegrated=Object.freeze({sync:()=>syncMainJobs({force:true})});
+window.addEventListener('storage',e=>{
+ if(e.key===KEY && e.newValue){try{const updated=JSON.parse(e.newValue);if(valid(updated)){db=migrate(updated);selected.clear();render();syncMainJobs({force:true,silent:true});}}catch(err){console.warn('Could not reload payments backup:',err)}return;}
+ if(['sfg_all_drafts','sfg_auto_drafts_v1','sfg_documents_hidden_v1'].includes(e.key))syncMainJobs({force:true,silent:true});
+});
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin)return;
+ if(e.data?.type==='SFW_MAIN_QUOTES_SNAPSHOT'){
+  if(e.source!==(window.parent!==window?window.parent:window.opener))return;
+  awaitingMainSnapshot=false;clearTimeout(mainSnapshotTimeout);
+  void syncMainJobs({force:true,silent:!!e.data.silent,snapshot:e.data.snapshot});
+ }else if(e.data?.type==='SFW_SYNC_PAYMENTS'){
+  if(e.source!==(window.parent!==window?window.parent:window.opener))return;
+  void syncMainJobs({force:true,silent:true});
+ }
+});
+window.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMainJobs({silent:true});});
+window.addEventListener('focus',()=>syncMainJobs({silent:true}));
+
+/* Step 62.1: mobile-only bottom-sheet controls; reuse original panels without cloning any data. */
+(()=>{
+ const root=document.getElementById('mobile-lower-sheet'),back=document.getElementById('mobile-sheet-backdrop');
+ const tabs=[...document.querySelectorAll('[data-open-sheet]')];
+ let current='';
+ function close(){current='';document.body.classList.remove('mobile-sheet-open','mobile-sheet-credit','mobile-sheet-history');back.hidden=true;tabs.forEach(b=>b.setAttribute('aria-expanded','false'))}
+ function open(name){if(current===name){close();return} current=name;document.body.classList.add('mobile-sheet-open');document.body.classList.toggle('mobile-sheet-credit',name==='credit');document.body.classList.toggle('mobile-sheet-history',name==='history');back.hidden=false;tabs.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.openSheet===name)));}
+ tabs.forEach(b=>b.addEventListener('click',()=>open(b.dataset.openSheet)));
+ back.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current){e.preventDefault();close()}});
+ window.addEventListener('resize',()=>{if(!matchMedia('(max-width: 700px), (max-width:960px) and (pointer:coarse)').matches)close()},{passive:true});
+ window.SFWMobileLowerSheets={close};
+})();
+
+/* Step 62.1: immersive landscape item view; browser fullscreen/orientation lock where supported.
+   Fallback retains item-only screen and prompts device rotation. */
+(()=>{
+ const button=$('items-fullscreen-btn');let active=false;
+ async function stop(){
+  active=false;document.body.classList.remove('items-immersive');button.textContent='⛶ Fullscreen / Landscape';button.setAttribute('aria-pressed','false');
+  try{if(screen.orientation?.unlock)screen.orientation.unlock()}catch{}
+  try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}
+ }
+ async function start(){
+  window.SFWMobileLowerSheets?.close();active=true;document.body.classList.add('items-immersive');button.textContent='× Exit Fullscreen';button.setAttribute('aria-pressed','true');
+  try{if(document.documentElement.requestFullscreen && !document.fullscreenElement)await document.documentElement.requestFullscreen()}catch{}
+  try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch{}
+  if(matchMedia('(orientation:portrait)').matches)toast('Rotate your phone to landscape to see every item field without horizontal scrolling.');
+ }
+ button.addEventListener('click',()=>{if(active)void stop();else void start()});
+ document.addEventListener('fullscreenchange',()=>{if(active&&!document.fullscreenElement){document.body.classList.remove('items-immersive');button.textContent='⛶ Fullscreen / Landscape';button.setAttribute('aria-pressed','false');active=false}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)void stop()});
+})();
+$('integrated-close-btn').addEventListener('click',()=>{
+ if(window.parent!==window){
+  window.parent.postMessage({type:'SFW_WORKER_CLOSE'},location.origin);
+ }else if(window.opener && !window.opener.closed){
+  try{window.opener.focus()}catch(_){ }
+  window.close(); // Tab created by main app; never navigate the main app away.
+ }else location.href='index.html';
+});
+
+$('archive-btn').onclick=showArchivedItems;
+$('search').oninput=renderItems; $('job-filter').onchange=renderItems; $('status-filter').onchange=renderItems; $('worker-filter').onchange=renderItems;
+$('select-visible').onclick=()=>{filteredParts().forEach(p=>selected.add(p.id)); renderItems()}; $('clear-select').onclick=()=>{selected.clear(); renderItems()};
+$('open-workers').onclick=openWorkers; $('open-pay').onclick=()=>paymentModal('new'); $('reports-btn').onclick=openReportChooser; $('theme-btn').onclick=()=>setTheme(!document.body.classList.contains('dark'));
+$('backup-btn').onclick=exportDemo; $('import-btn').onclick=()=>{$('file').value=''; $('file').click()}; $('file').onchange=e=>importFile(e.target.files[0]); $('same-origin-btn').onclick=()=>syncMainJobs({force:true}); $('reset-btn').onclick=async()=>{if(await themedConfirm('Reset Demo Records','This resets ONLY this standalone demo to sample data. Export Backup Demo first if necessary.',true)){if(!(await authorizeSensitive('Reset Demo','Resetting removes all current demo payment/worker records. Export a backup first.')))return;db=sample();selected.clear();render();toast('Demo reset done.')}};
+$('item-rows').addEventListener('change',e=>{const el=e.target; const id=el.dataset.id; const p=part(id); if(!p) return; if(el.classList.contains('row-check')){el.checked?selected.add(id):selected.delete(id); renderItems(); return} if(el.classList.contains('worker-change')){if(db.payments.some(t=>t.allocations?.some(a=>a.partId===p.id)) && p.workerId!==el.value){toast('Cannot reassign worker after payment allocations.','error'); renderItems(); return} p.workerId=el.value; render(); return} if(el.classList.contains('rate')||el.classList.contains('rate-preset')){if(el.classList.contains('rate-preset')&&!el.value)return;const n=Number(el.value); if(!Number.isFinite(n)||n<0||n*Number(p.qty||0)<paidFor(p)){toast('Rate must be valid and not below amounts already applied.','error'); renderItems(); return} p.rate=n; render(); return} if(el.classList.contains('mould-finish')){p.mouldDone=el.checked; render(); return}});
+$('item-rows').addEventListener('click',e=>{const btn=e.target.closest('[data-action]'); if(!btn) return; if(btn.dataset.action==='details') renderItemDetails(btn.dataset.id); if(btn.dataset.action==='quickpay') showPartPaymentOptions(btn.dataset.id)});
+$('credit-rows').onclick=e=>{const btn=e.target.closest('[data-action]');if(!btn)return;const tx=payment(btn.dataset.id);if(!tx)return;if(btn.dataset.action==='credit')paymentModal('credit',tx.id);if(btn.dataset.action==='whatsapp')openWhatsApp(tx)};
+$('history-rows').onclick=e=>{const btn=e.target.closest('[data-action]'); if(!btn) return; const tx=payment(btn.dataset.id); if(!tx) return; if(btn.dataset.action==='viewitems') showTxItems(tx.id); if(btn.dataset.action==='allocate') paymentModal('credit',tx.id); if(btn.dataset.action==='receipt') showTransactionReceipt(tx); if(btn.dataset.action==='whatsapp') openWhatsApp(tx); if(btn.dataset.action==='reverse') void reversePayment(tx.id)};
+setTheme(localStorage.getItem(THEME_KEY)==='dark');render();queueMicrotask(()=>syncMainJobs({force:true,silent:true}));
+})();
+</script>
+
+<script>
+/* V5.3 standalone splitter: only changes visible layout and stores user's height preference. */
+(()=>{
+  'use strict';
+  const shell=document.querySelector('.wrap');
+  const upper=shell?.querySelector(':scope > .panel');
+  const lower=shell?.querySelector(':scope > .bottom-grid');
+  const grip=document.getElementById('lower-resizer');
+  if(!shell||!upper||!lower||!grip)return;
+  const KEY='sfw-worker-payment-v53-lower-height-ratio';
+  let dragging=null;
+  function bounds(total){
+    const minTop=Math.min(130,Math.max(55,total*.20));
+    const minBottom=Math.min(125,Math.max(55,total*.20));
+    const minRatio=Math.max(.12,minBottom/Math.max(1,total));
+    const maxRatio=Math.min(.88,1-minTop/Math.max(1,total));
+    return [Math.min(minRatio,maxRatio),Math.max(minRatio,maxRatio)];
+  }
+  function current(){const a=upper.getBoundingClientRect().height,b=lower.getBoundingClientRect().height;return {top:a,bottom:b,total:a+b};}
+  function updateAria(){const h=current();if(h.total>0)grip.setAttribute('aria-valuenow',String(Math.round(h.bottom/h.total*100)));}
+  function setRatio(r,save=true){
+    if(!Number.isFinite(r))return;
+    const h=current();if(h.total<40)return;
+    const [lo,hi]=bounds(h.total);
+    r=Math.max(lo,Math.min(hi,r));
+    shell.style.setProperty('--top-pane-fr',((1-r)*1000).toFixed(3)+'fr');
+    shell.style.setProperty('--bottom-pane-fr',(r*1000).toFixed(3)+'fr');
+    grip.setAttribute('aria-valuenow',String(Math.round(r*100)));
+    if(save){try{localStorage.setItem(KEY,String(r))}catch{}}
+  }
+  function reset(){shell.style.removeProperty('--top-pane-fr');shell.style.removeProperty('--bottom-pane-fr');try{localStorage.removeItem(KEY)}catch{}requestAnimationFrame(updateAria)}
+  grip.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    const h=current(); if(h.total<40)return;
+    dragging={id:e.pointerId,startY:e.clientY,startBottom:h.bottom,total:h.total};
+    grip.classList.add('dragging');
+    grip.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove',e=>{
+    if(!dragging||e.pointerId!==dragging.id)return;
+    const newBottom=dragging.startBottom+(dragging.startY-e.clientY);
+    setRatio(newBottom/dragging.total,false);
+    e.preventDefault();
+  });
+  function stop(e){if(!dragging||e.pointerId!==dragging.id)return;dragging=null;grip.classList.remove('dragging');const h=current();if(h.total>0){const r=h.bottom/h.total;setRatio(r,true)}}
+  grip.addEventListener('pointerup',stop);
+  grip.addEventListener('pointercancel',stop);
+  grip.addEventListener('lostpointercapture',()=>{if(dragging){dragging=null;grip.classList.remove('dragging');const h=current();if(h.total>0)setRatio(h.bottom/h.total,true)}});
+  grip.addEventListener('dblclick',reset);
+  grip.addEventListener('keydown',e=>{
+    const allowed=['ArrowUp','ArrowDown','Home','End'];if(!allowed.includes(e.key))return;
+    e.preventDefault();
+    const h=current();if(h.total<40)return;
+    const [lo,hi]=bounds(h.total);
+    if(e.key==='Home')return setRatio(lo,true);
+    if(e.key==='End')return setRatio(hi,true);
+    setRatio(h.bottom/h.total+(e.key==='ArrowUp'?16:-16)/h.total,true);
+  });
+  try{const saved=Number(localStorage.getItem(KEY));if(localStorage.getItem(KEY)!==null && Number.isFinite(saved)){requestAnimationFrame(()=>setRatio(saved,false));}else requestAnimationFrame(updateAria)}catch{requestAnimationFrame(updateAria)}
+  window.addEventListener('resize',()=>{const h=current();if(h.total)updateAria()},{passive:true});
+})();
+</script>
+</body>
+</html>

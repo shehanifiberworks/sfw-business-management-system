@@ -1,0 +1,32 @@
+/* SFW Step 51 — mobile viewport and flex shrink fix. Print/A4 layout intentionally untouched. */
+@media screen and (max-width:900px){
+  :root { color-scheme: light; }
+  html { width:100%;max-width:100%;overflow-x:clip; }
+  body:not(.sheet-view):not(.print-do-mode) {
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;margin:0!important;padding:8px 8px 80px!important;
+    display:block!important;overflow-x:clip!important;
+  }
+  body:not(.sheet-view):not(.print-do-mode) .main-wrapper {
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    margin:0!important;box-sizing:border-box!important;display:flex!important;
+  }
+  body:not(.sheet-view):not(.print-do-mode) .form-container,
+  body:not(.sheet-view):not(.print-do-mode) .form-content,
+  body:not(.sheet-view):not(.print-do-mode) .items-pricing-box,
+  body:not(.sheet-view):not(.print-do-mode) .item-entry,
+  body:not(.sheet-view):not(.print-do-mode) .draft-manager-box,
+  body:not(.sheet-view):not(.print-do-mode) .preview-viewport {
+    min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  }
+  body:not(.sheet-view):not(.print-do-mode) .preview-viewport {
+    overflow:hidden!important;width:100%!important;
+  }
+  .form-container .row{min-width:0!important;max-width:100%!important;}
+  .form-container .row>input:not([type=checkbox]),
+  .form-container .row>select,
+  .item-entry input:not([type=checkbox]),
+  #draft-select{min-width:0!important;max-width:100%!important;}
+  .sfw-jt-mobile-visible .sfw-jt-list {width:100%!important;}
+  #sfw-job-tracker,#sfw-jt-overlay{max-width:100vw!important;}
+}

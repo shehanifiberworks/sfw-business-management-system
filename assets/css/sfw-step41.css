@@ -1,0 +1,234 @@
+/* Step 41 — screen dock settings + independent seals + inline full-sheet preview. */
+/* Print sheet is isolated: these rules are also included when exporting A4. */
+.preview-container .footer-signs{position:relative;gap:2.5mm;align-items:flex-end!important}
+.preview-container #sfw-seal-middle{height:5.3cm;min-height:5.3cm;min-width:0;flex:1 1 auto;position:relative;align-self:flex-end;margin:0 2mm;pointer-events:none}
+.preview-container #sfw-seal-middle[hidden],.preview-container #sfw-company-seal[hidden],.preview-container #sfw-status-seal[hidden]{display:none!important}
+.preview-container #sfw-seal-middle img{display:block;position:absolute;left:50%;transform:translateX(-50%);object-fit:contain;max-width:100%;pointer-events:none}
+.preview-container #sfw-company-seal{top:0;width:4.5cm;max-height:2.8cm;opacity:.87}
+.preview-container #sfw-status-seal{bottom:0;width:4.5cm;max-height:2.65cm;opacity:.85}
+.preview-container #sfw-seal-middle:not(.sfw-two-seals) #sfw-company-seal{top:50%;transform:translate(-50%,-50%);max-height:4.4cm}
+.preview-container #sfw-seal-middle:not(.sfw-two-seals) #sfw-status-seal{bottom:auto;top:50%;transform:translate(-50%,-50%);max-height:3.8cm}
+.preview-container .sign-block{flex:0 0 auto;min-width:145px!important}
+/* Strong, scoped print styling: quotation details typography remains unchanged. */
+.preview-container.sfw-design-custom #quote-table thead th{background-color:var(--sfw-design-table)!important;color:#fff!important}
+.preview-container.sfw-design-custom .total-banner{background:var(--sfw-design-total)!important;background-color:var(--sfw-design-total)!important;color:#fff!important}
+
+.preview-container.sfw-design-custom #quote-table td{border-color:var(--sfw-design-line)!important}
+.preview-container.sfw-design-custom #quote-table .sfw-desc-cell{color:var(--sfw-design-desc-color)!important;font-size:var(--sfw-design-desc-size)!important;font-weight:var(--sfw-design-desc-weight)!important;font-style:var(--sfw-design-desc-style)!important;text-decoration:var(--sfw-design-desc-decoration)!important}
+.preview-container.sfw-design-custom #out-terms-section,
+.preview-container.sfw-design-custom #out-terms-title,
+.preview-container.sfw-design-custom #out-terms-list,
+.preview-container.sfw-design-custom #out-terms-list *{color:var(--sfw-design-notes-color)!important;font-size:var(--sfw-design-notes-size)!important;font-weight:var(--sfw-design-notes-weight)!important;font-style:var(--sfw-design-notes-style)!important;text-decoration:var(--sfw-design-notes-decoration)!important}
+/* A4 sheet always white regardless of workspace dark theme. */
+body.sfw-workspace-dark .preview-container{background:#fff!important;filter:none!important}
+@media screen {
+  /* Settings dock is aligned with old Quotation Details column, not full viewport. */
+  #settings-modal{position:fixed!important;inset:auto!important;top:var(--sfw-dock-top,9px)!important;left:var(--sfw-dock-left,247px)!important;right:auto!important;bottom:auto!important;width:var(--sfw-dock-width,440px)!important;height:auto!important;padding:0!important;margin:0!important;background:transparent!important;backdrop-filter:none!important;align-items:flex-start!important;justify-content:flex-start!important;pointer-events:none!important;z-index:40000!important}
+  #settings-modal .settings-modal-box{pointer-events:auto!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:calc(100dvh - var(--sfw-dock-top,9px) - 8px)!important;overflow:hidden!important;border-radius:10px!important;border:1px solid #8baec8!important;box-shadow:0 16px 45px #001b3550!important;display:flex!important;flex-direction:column!important}
+  #settings-modal .settings-modal-head{flex:none;padding:9px 12px!important;background:#154775!important}
+  #settings-modal .settings-modal-head h3{font-size:14px!important}
+  #settings-modal .settings-body{padding:9px!important;min-height:0!important;max-height:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  #settings-modal .sfw-settings-pane{min-height:0!important;overflow:visible!important;padding:0!important;margin:0!important}
+  #settings-modal .sfw-settings-pane[hidden]{display:none!important}
+  #settings-modal .sfw-settings-tabs{position:static!important;flex:none!important;display:flex!important;gap:3px!important;flex-wrap:nowrap!important;padding:0 0 7px!important;margin:0 0 8px!important;overflow:visible!important}
+  #settings-modal .sfw-settings-tabs button{min-width:0;flex:1 1 0;padding:7px 2px!important;font-size:10px!important;white-space:nowrap;border-radius:5px}
+  #settings-modal #sfw-settings-standard{display:block!important}
+  #settings-modal #sfw-settings-standard[hidden]{display:none!important}
+  #settings-modal #sfw-settings-standard>.settings-section{margin:0!important;padding:9px!important;border-radius:7px!important}
+  #settings-modal #sfw-settings-standard>.settings-section[hidden]{display:none!important}
+  #settings-modal #sfw-settings-standard .settings-section-title{font-size:12px!important;margin:0 0 6px!important}
+  #settings-modal #sfw-settings-standard .settings-list-row{margin:0 0 4px!important}
+  #settings-modal #sfw-settings-standard .settings-note{font-size:10px!important;margin:5px 0!important}
+  #settings-modal #sfw-settings-standard .settings-field input{padding:5px!important}
+  #settings-modal .settings-footer{flex:none!important;gap:6px!important;margin:8px 0 0!important;padding:7px 0 0!important;border-top:1px solid #e1e9f0}
+  #settings-modal .settings-footer[hidden]{display:none!important}
+  #settings-modal .settings-save,#settings-modal .settings-cancel{font-size:11px!important;padding:7px 11px!important;border-radius:6px!important}
+  .sfw-v41-menu{display:flex;gap:4px;flex-wrap:nowrap;padding:0 0 7px;margin:0 0 8px;border-bottom:1px solid #dbe6f0}
+  .sfw-v41-menu button{flex:1;min-width:0;padding:7px 3px;border:1px solid #bdcddd;border-radius:5px;background:#f2f6fa;color:#244b6e;cursor:pointer;font-size:10px;font-weight:750;white-space:nowrap}
+  .sfw-v41-menu button.active{background:#17527e;border-color:#17527e;color:#fff}
+  #settings-modal .sfw-v41-general-menu button{font-size:9px}
+  #sfw-settings-design p,#sfw-settings-seals p,#sfw-settings-stamps p{margin:4px 0 8px;font-size:10.5px;line-height:1.4;color:#61758a}
+  #sfw-design-settings>[data-mini-pane][hidden]{display:none!important}
+  #sfw-settings-design .sfw-design-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+  #sfw-settings-design .sfw-design-colors label{padding:6px;font-size:10px}
+  #sfw-settings-design .sfw-design-colors input{height:27px}
+  #sfw-settings-design .sfw-design-check{margin:4px 0;gap:7px;font-size:11px}
+  .sfw-v41-buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}
+  .sfw-v41-buttons button,.sfw-v41-light{border:1px solid #174e7c;border-radius:5px;background:#174e7c;color:#fff;padding:7px 9px;font-size:10.5px;font-weight:750;cursor:pointer}
+  .sfw-v41-buttons .sfw-v41-red{background:#b43a47;border-color:#b43a47}
+  .sfw-v41-type-card,.sfw-v41-seal-section{border:1px solid #d5e1eb;border-radius:7px;background:#f9fbfd;padding:9px;margin:7px 0}
+  .sfw-v41-type-card>strong,.sfw-v41-seal-section>strong{display:block;color:#184467;margin-bottom:8px;font-size:11px}
+  .sfw-v41-two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .sfw-v41-two label,.sfw-v41-file,.sfw-v41-slider{display:flex;flex-direction:column;gap:5px;color:#31506b;font-size:10px;font-weight:750}
+  .sfw-v41-two input,.sfw-v41-file>input[type=text],.sfw-v41-file>select{width:100%;box-sizing:border-box;padding:5px;border:1px solid #b6c8d7;border-radius:5px;font-size:11px;background:#fff;color:#233d56}
+  .sfw-v41-two input[type=color]{height:27px;padding:1px}
+  .sfw-v41-checks{display:flex;gap:8px;margin-top:7px}
+  .sfw-v41-checks label{display:flex;align-items:center;gap:4px;font-size:10px;color:#2e4a66}
+  .sfw-v41-file{margin:6px 0}
+  .sfw-v41-file input[type=file]{width:100%;font-size:10px}
+  .sfw-v41-seal-section{padding:8px;margin:5px 0}
+  .sfw-v41-seal-section>strong{margin-bottom:4px}
+  .sfw-v41-slider{flex-direction:row;align-items:center;justify-content:space-between;margin:6px 0;gap:8px}
+  .sfw-v41-slider input{flex:1;min-width:0}
+  .sfw-v41-slider output{min-width:44px;font-weight:850;color:#184d77}
+  .sfw-v41-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+  .sfw-v41-presets button{background:#fff;border:1px solid var(--status-color);color:var(--status-color);border-radius:5px;padding:6px 2px;font-size:9px;font-weight:900;cursor:pointer}
+  .sfw-v41-presets button:hover{color:#fff;background:var(--status-color)}
+  .sfw-v41-stamp-preview{height:90px;border:1px dashed #bccfe0;border-radius:6px;background:#f5f8fb;display:flex;justify-content:center;align-items:center;margin:7px 0;color:#8595a6;font-size:11px}
+  .sfw-v41-stamp-preview img{max-width:100%;max-height:100%;object-fit:contain}
+  .sfw-v41-bottom-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+  #sfw-workspace .sfw-v41-bottom-pair .sfw-ws-danger{margin:0;width:100%;height:35px;font-size:10px}
+  #sfw-workspace .sfw-v41-preview-btn{border:1px solid #70a3c9;background:#235e8b;color:#fff;border-radius:6px;cursor:pointer;font-weight:750;display:flex;justify-content:center;align-items:center;gap:5px;font-size:10px;min-height:35px}
+  #sfw-workspace.sfw-collapsed .sfw-v41-bottom-pair{grid-template-columns:1fr;gap:4px}
+  #sfw-workspace.sfw-collapsed .sfw-v41-preview-btn{min-height:32px}
+  #sfw-workspace.sfw-collapsed .sfw-v41-bottom-pair .sfw-ws-button-text{display:none!important}
+  #sfw-full-preview{position:fixed;inset:0;z-index:99000;background:rgba(8,24,42,.94);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0;margin:0}
+  #sfw-full-preview[hidden]{display:none!important}
+  .sfw-full-preview-toolbar{height:53px;flex:none;align-self:stretch;background:#102e4c;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font:700 13px 'Segoe UI',sans-serif}
+  .sfw-full-preview-toolbar button{border:1px solid #b1cbe0;background:#fff;color:#163f64;padding:7px 13px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:800}
+  #sfw-full-preview-stage{position:relative;overflow:hidden;max-width:100vw;max-height:calc(100dvh - 53px);background:#fff;box-shadow:0 6px 30px #0008}
+  #sfw-full-preview-stage .preview-container{transform-origin:top left!important;margin:0!important;position:absolute!important;top:0!important;left:0!important;box-shadow:none!important}
+  /* Popup contents do not scroll: settings use tabs, list-heavy modals use pages. */
+  #settings-modal .settings-modal-box,#sfw-templates-backdrop .sfw-templates-window,#dashboard-modal .sfg-dashboard-panel{overflow:hidden!important}
+  #sfw-templates-backdrop .sfw-template-gallery{overflow:hidden!important;max-height:none!important;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px!important;gap:7px!important}
+  #sfw-templates-backdrop .sfw-template-card{min-height:100px!important;padding:6px!important}
+  #sfw-templates-backdrop .sfw-templates-heading{padding:11px 13px!important}
+  #sfw-templates-backdrop .sfw-template-context{padding:6px 12px!important}
+  .sfw-v41-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0 7px;padding:4px;color:#30506e;font:700 11px 'Segoe UI',sans-serif}
+  .sfw-v41-pager button{border:1px solid #b6cbdc;background:#f5f9fd;color:#224b6a;border-radius:5px;padding:5px 10px;font:inherit;cursor:pointer}
+  .sfw-v41-pager button:disabled{opacity:.4;cursor:default}
+  #dashboard-modal .sfg-dashboard-panel{max-height:calc(100dvh - 20px)!important;display:flex!important;flex-direction:column!important}
+  #dashboard-modal .sfg-dashboard-body{overflow:hidden!important;min-height:0!important;padding:9px 16px!important}
+  #dashboard-modal .sfg-dashboard-list{overflow:hidden!important;max-height:none!important;gap:5px!important}
+  #dashboard-modal .sfg-dashboard-stats{margin-bottom:9px!important}
+  #dashboard-modal .sfg-dashboard-toolbar{margin-bottom:5px!important}
+  #dashboard-modal .sfg-dashboard-footer{padding:6px 16px!important}
+}
+@media screen and (max-width:900px){
+  #settings-modal{left:8px!important;top:7px!important;width:calc(100vw - 16px)!important}
+  #settings-modal .settings-modal-box{max-height:calc(100dvh - 14px)!important}
+  #sfw-workspace .sfw-v41-bottom-pair .sfw-ws-button-text{display:inline!important}
+  #sfw-templates-backdrop .sfw-template-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{#sfw-full-preview,#settings-modal,#sfw-workspace .sfw-v41-bottom-pair{display:none!important}}
+@media screen { .sfw-v41-paged-hidden{display:none!important} }
+@media screen {
+  /* Customer/reference details retain their original typographic colours. */
+  .preview-container.sfw-design-custom #out-address,
+  .preview-container.sfw-design-custom #out-address *,
+  .preview-container.sfw-design-custom .info-grid{color:#172c46!important}
+  .preview-container.sfw-design-custom #out-pono{color:#b52030!important}
+  #settings-modal .sfw-v41-list-pager{justify-content:flex-end;margin:3px 0;padding:1px}
+  #settings-modal .sfw-v41-list-pager button{padding:2px 8px}
+}
+@media print {
+  .preview-container.sfw-design-custom #out-address,
+  .preview-container.sfw-design-custom #out-address *,
+  .preview-container.sfw-design-custom .info-grid{color:#172c46!important}
+  .preview-container.sfw-design-custom #out-pono{color:#b52030!important}
+}
+
+/* Step42: single sheet primary colour, independent item-description text, live design. */
+
+.preview-container.sfw-design-custom #quote-table thead th,
+.preview-container.sfw-design-custom #quote-table th,
+.preview-container.sfw-design-custom .total-banner{
+ background:var(--sfw-design-primary)!important;
+ background-color:var(--sfw-design-primary)!important;
+ color:var(--sfw-primary-contrast,#fff)!important;
+}
+/* Never tint customer and reference details; body text controls item table only. */
+.preview-container.sfw-design-custom #quote-table #out-table-body td{color:var(--sfw-design-body)!important}
+.preview-container.sfw-design-custom #quote-table #out-table-body td.sfw-desc-cell,
+.preview-container.sfw-design-custom #quote-table #out-table-body td.sfw-desc-cell .delivery-meta{
+ color:var(--sfw-design-desc-color)!important;
+}
+/* General: entries appear vertically; scroll only within compact left settings dock. */
+@media screen {
+  #settings-modal .settings-body{overflow-y:auto!important;scrollbar-gutter:stable;overscroll-behavior:contain}
+  #settings-modal #sfw-settings-standard{display:flex!important;flex-direction:column!important;gap:10px!important}
+  #settings-modal #sfw-settings-standard[hidden]{display:none!important}
+  #settings-modal #sfw-settings-standard>.settings-section{display:block!important;margin:0!important}
+  #settings-modal #sfw-settings-standard>.settings-section[hidden]{display:block!important}
+  #settings-modal #settings-terms-list,#settings-modal #settings-notes-list,#settings-modal #settings-customer-list,#settings-modal #settings-address-list{display:flex!important;flex-direction:column!important;gap:3px}
+  #settings-modal .sfw-v41-list-pager,#settings-modal #sfw-general-menu{display:none!important}
+  #settings-modal #sfw-settings-standard .settings-section-title{font-size:12px!important}
+  #settings-modal #sfw-settings-standard .settings-list-row input{min-width:0;flex:1}
+  #settings-modal #sfw-settings-standard .settings-list-row button:disabled{cursor:not-allowed}
+  #settings-modal .sfw-settings-tabs{position:sticky!important;top:0;z-index:12;background:#fff}
+}
+
+/* Step 43 — General sub-tabs restored and scope-safe document styling. */
+@media screen {
+  #settings-modal #sfw-general-menu{display:flex!important;gap:3px!important;margin:0 0 7px!important;flex:none!important}
+  #settings-modal #sfw-general-menu button{padding:8px 3px!important;font-size:10px!important}
+  #settings-modal #sfw-settings-standard{display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important}
+  #settings-modal #sfw-settings-standard>.settings-section[hidden]{display:none!important}
+  #settings-modal #sfw-settings-standard>.settings-section:not([hidden]){display:block!important;padding:9px!important;margin:0!important}
+  #settings-modal #settings-terms-list,#settings-modal #settings-notes-list,
+  #settings-modal #settings-customer-list,#settings-modal #settings-address-list{
+    display:flex!important;flex-direction:column!important;gap:5px!important
+  }
+  #settings-modal #sfw-settings-standard .settings-list-row{display:flex!important;align-items:center!important;gap:6px!important}
+  #settings-modal #sfw-settings-standard .settings-list-row input{min-width:0!important;flex:1!important}
+  #settings-modal .sfw-v41-list-pager{display:none!important}
+}
+/* No/RD are printed directly over the dark-blue original quotation/invoice banner. */
+.preview-container .logo-number-details,
+.preview-container .logo-number-details .logo-number-line,
+.preview-container .logo-number-details .logo-number-line > span,
+.preview-container .logo-number-details #out-logo-badge,
+.preview-container .logo-number-details #out-logo-rd{
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ text-shadow:0 1px 1px rgba(0,0,0,.13);
+}
+/* Status above, Company below (and behind). No seal without an actual image. */
+.preview-container #sfw-company-seal{z-index:1!important;opacity:.84;max-height:3.1cm}
+.preview-container #sfw-status-seal{z-index:2!important;opacity:.87;max-height:3.1cm}
+.preview-container #sfw-seal-middle:not(.sfw-two-seals) #sfw-company-seal,
+.preview-container #sfw-seal-middle:not(.sfw-two-seals) #sfw-status-seal{max-height:3.8cm}
+/* Only entered table values are affected by Table Data colour, size, weight & italic. */
+.preview-container.sfw-design-custom #quote-table #out-table-body td,
+.preview-container.sfw-design-custom #quote-table #out-table-body td .delivery-meta,
+.preview-container.sfw-design-custom #quote-table #out-table-body td .delivery-meta span,
+.preview-container.sfw-design-custom #quote-table #out-table-body td .sfw-item-description{
+ color:var(--sfw-design-desc-color)!important;
+ font-size:var(--sfw-design-desc-size)!important;
+ font-weight:var(--sfw-design-desc-weight)!important;
+ font-style:var(--sfw-design-desc-style)!important;
+}
+.preview-container.sfw-design-custom #quote-table #out-table-body td,
+.preview-container.sfw-design-custom #quote-table #out-table-body td.sfw-desc-cell,
+.preview-container.sfw-design-custom #quote-table #out-table-body td .delivery-meta,
+.preview-container.sfw-design-custom #quote-table #out-table-body td .delivery-meta span{
+ text-decoration:none!important;
+}
+.preview-container.sfw-design-custom #quote-table #out-table-body td .sfw-item-description{
+ text-decoration:var(--sfw-design-desc-decoration)!important;
+}
+
+.sfw-theme-presets{border:1px solid #b8cede;background:#f4f8fc;border-radius:7px;padding:9px;margin:8px 0 3px;display:grid;grid-template-columns:1fr;gap:7px;font:11px 'Segoe UI',Arial,sans-serif;color:#264664}
+.sfw-theme-presets strong{font-size:12px}
+.sfw-theme-presets label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.sfw-theme-presets input,.sfw-theme-presets select{box-sizing:border-box;width:100%;padding:7px;border:1px solid #b6cadc;border-radius:5px;font-size:11px;min-height:30px;background:#fff;color:#203b56}
+.sfw-theme-presets .sfw-v41-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:3px 0}
+.sfw-theme-presets .sfw-v41-buttons button{padding:7px 5px;font-size:10px}
+.sfw-theme-presets small{font-size:10px;color:#617b92}
+
+/* Step 44 — narrow tabs, dashboard scrolling, default company seal, QR. */
+@media screen {
+ #settings-modal #sfw-general-menu{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;width:100%!important;align-items:stretch!important;flex:none!important;margin:0 0 8px!important;padding:0 0 8px!important}
+ #settings-modal #sfw-general-menu button{min-width:0!important;width:auto!important;display:block!important;padding:8px 2px!important;font-size:10px!important;white-space:nowrap!important}
+ #dashboard-modal .sfg-dashboard-panel{height:min(91vh,900px)!important;max-height:calc(100dvh - 20px)!important;min-height:0!important;overflow:hidden!important}
+ #dashboard-modal .sfg-dashboard-body{flex:1 1 auto!important;overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;scrollbar-gutter:stable!important;overscroll-behavior:contain!important}
+ #dashboard-modal .sfg-dashboard-list{overflow:visible!important;max-height:none!important;min-height:auto!important;padding-bottom:10px!important}
+ #dashboard-modal .sfg-dashboard-header,#dashboard-modal .sfg-dashboard-footer{flex:none!important}
+ .sfw-company-preview{width:100%;height:56px;border:1px dashed #c0cfdb;border-radius:6px;background:#f9fbfd;display:grid;place-items:center;margin:5px 0}
+ .sfw-company-preview img{max-height:51px;max-width:100%;object-fit:contain}
+ .sfw-company-preview img[hidden]{display:none!important}
+}
+.preview-container #sfw-company-seal{width:5.5cm;max-height:4.8cm}
+.preview-container #qrcode-wrap{width:3.6cm;height:3.6cm;flex:0 0 3.6cm}
+/* Step 44: Subject/Accent bar colours belong to the selected ORIGINAL template.
+   Theme Design never re-colours the Subject bar or its text. */

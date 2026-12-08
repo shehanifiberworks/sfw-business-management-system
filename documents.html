@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFW Quotation and Invoice System 2.0 — Saved Documents</title>
+<meta name="description" content="SFW Quotation and Invoice System 2.0 — VibeX App Solutions">
+<meta name="author" content="VibeX App Solutions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SFW Quotation and Invoice System 2.0">
+<meta property="og:description" content="Shehani Fiber Works · Quotation & Invoice Workspace">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="SFW Quotation and Invoice System">
+<meta property="og:url" content="https://shehanifiberworks.github.io/sfw-business-management-system/">
+<meta property="og:image" content="https://shehanifiberworks.github.io/sfw-business-management-system/sfw-whatsapp-preview-v51.jpg">
+<meta property="og:image:secure_url" content="https://shehanifiberworks.github.io/sfw-business-management-system/sfw-whatsapp-preview-v51.jpg">
+<meta property="og:image:alt" content="SFW 2.0 logo — VibeX App Solutions">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shehanifiberworks.github.io/sfw-business-management-system/sfw-whatsapp-preview-v51.jpg">
+
+<link rel="icon" href="assets/images/favicon.ico?v=51" sizes="any">
+<link rel="icon" href="assets/images/favicon-32x32.png?v=51" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/images/favicon-16x16.png?v=51" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=51" sizes="180x180">
+<link rel="manifest" href="site.webmanifest?v=51">
+<style>
+:root{--blue:#004085;--border:#d9e1e8;--muted:#64748b}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f4f4f4;margin:0;padding:24px;color:#222}
+.wrap{max-width:1380px;margin:auto;background:#fff;border:1px solid #ccc;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:20px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--blue);padding-bottom:12px;margin-bottom:15px}
+.head h2{margin:0;color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:18px;padding:8px 15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.55;cursor:wait}
+.btn-small{font-size:11px;border-radius:5px;padding:6px 9px;margin:2px}
+.btn-edit{background:#176b9c}.btn-delete{background:#bd2838}.btn-preview{background:#166534}
+.tools{display:flex;gap:10px;margin-bottom:12px}.tools input{flex:1;min-width:0;padding:9px;border:1px solid #aaa;border-radius:5px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;border-bottom:1px solid #ddd}.tab{border:1px solid #c8d2dc;background:#fff;color:var(--blue);padding:9px 20px;border-radius:8px 8px 0 0;font-weight:800;cursor:pointer}.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:1150px}th{background:var(--blue);color:#fff;padding:0;text-align:left;white-space:nowrap}th button{display:block;width:100%;padding:10px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:800;cursor:pointer}th button:hover{background:rgba(255,255,255,.12)}th .sort-mark{font-size:10px;margin-left:5px}
+td{padding:9px;border-bottom:1px solid #ddd;vertical-align:middle}tbody tr:hover{background:#f5f9fd}.empty{text-align:center;padding:30px;color:#777}
+.type-badge{display:inline-block;padding:3px 8px;border-radius:12px;font-size:10px;font-weight:800}.type-quotation{background:#e0f2fe;color:#004085}.type-invoice{background:#fee2e2;color:#9b1c1c}
+.status-pending{color:#dc3545;font-weight:bold}.status-complete{color:#198754;font-weight:bold}.amount{font-weight:700;text-align:right;white-space:nowrap}
+.paid-cell{text-align:center}.paid-check{width:17px;height:17px;accent-color:#16803d;cursor:pointer}.paid-date{min-width:132px;max-width:145px;padding:6px;border:1px solid #a6b2c3;border-radius:4px;font:inherit;font-size:12px}.actions{white-space:nowrap}
+.row-number{font-weight:800;color:#004085}.notice{min-height:22px;color:var(--muted);font-size:12px;margin:4px 0 12px}.notice.error{color:#b42318}.notice.success{color:#166534}
+@media(max-width:760px){body{padding:8px}.wrap{padding:10px}.head{align-items:flex-start;flex-direction:column}.head h2{font-size:19px}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.tabs{gap:5px}.tab{flex:1;padding:9px 7px;font-size:12px}.table-wrap{border:0;overflow:visible}table{min-width:0}thead{display:none}tbody,tr,td{display:block;width:100%}tr{background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;padding:5px;box-shadow:0 2px 7px rgba(0,0,0,.06)}td{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:7px 6px;border-bottom:1px solid #eee;text-align:right}td:last-child{border:0}td::before{content:attr(data-label);font-weight:800;color:#555;text-align:left}.paid-cell{justify-content:space-between}.actions{justify-content:flex-end;flex-wrap:wrap}.actions:before{margin-right:auto}}
+/* Cloud is optional; settings are local to each device. */
+.cloud-status{font-size:12px;color:#526b83;background:#f0f6fc;border:1px solid #dbe6f4;padding:9px 12px;border-radius:9px;margin:8px 0 12px}
+@media(max-width:760px){.cloud-status{font-size:11px}}
+</style>
+<link rel="stylesheet" href="assets/css/sfw-security-design.css?v=38"><script src="assets/js/sfw-quotation-registry.js?v=56"></script>
+<script>document.documentElement.classList.add("sfw-login-pending");</script><script defer src="assets/js/sfw-security.js?v=59"></script><style id="sfw-step59-register-warnings">
+.sfw-register-warning-mask{position:fixed;inset:0;z-index:20000;display:flex;justify-content:center;align-items:center;padding:12px;background:#061829aa}
+.sfw-register-warning{background:#fff;border-top:6px solid var(--blue,#004085);border-radius:10px;max-width:min(440px,95vw);width:100%;padding:19px;box-shadow:0 18px 45px #0b172b80}
+.sfw-register-warning h3{margin:0 0 12px;color:var(--blue,#004085);font-size:18px}
+.sfw-register-warning p{white-space:pre-wrap;font-size:12px;line-height:1.6;color:#304760}
+.sfw-register-warning div{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+.sfw-register-warning button{padding:9px 12px;border:1px solid #c1d1e1;border-radius:6px;cursor:pointer;font-weight:750;background:#eaf2f8;color:#193a57}
+#sfw-register-yes{background:#ab303b;color:#fff;border-color:#ab303b}
+</style>
+<style id="sfw-step62-6-register-design">
+:root{--blue:#0b3e67;--border:#d5e2ef;--muted:#536e86}
+body{background:#eaf0f6;padding:12px;min-height:100vh;color:#1b354a}
+.wrap{width:min(1660px,100%);max-width:none;margin:auto;padding:0;border:1px solid #c1d4e5;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px #0b2b4930;min-height:calc(100vh - 24px);background:#f9fbfd}
+.sfw-reg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(110deg,#092744,#15547c);color:#fff}
+.sfw-reg-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.sfw-reg-mark{display:grid;place-items:center;width:42px;height:40px;flex:none;background:#fff;color:#104573;border-radius:9px;font-weight:1000;font-size:12px}
+.sfw-reg-head h2{margin:0;font-size:20px;line-height:1.2;color:#fff;font-weight:800}
+.sfw-reg-head h2 small{display:inline-block;margin-left:8px;border-radius:5px;padding:3px 6px;background:#ffffff23;color:#edf6ff;font-weight:700;font-size:11px;vertical-align:middle}
+.sfw-reg-head p{font-size:11px;margin:3px 0 0;color:#d4e8f8}
+.sfw-reg-close{background:#245d82;border:1px solid #7299ba;border-radius:7px;padding:7px 13px}
+.sfw-reg-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px 14px;background:#edf4fa}
+.sfw-reg-metrics>div{background:#fff;border:1px solid #d7e4ee;border-radius:7px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.sfw-reg-metrics small{font-size:10px;color:#59748d;font-weight:700}.sfw-reg-metrics b{font-size:17px;color:#0c4d79}
+.sfw-reg-controls{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:8px 14px 5px;background:#fff}
+.sfw-reg-controls .tools{display:flex;flex:1;min-width:0;margin:0;gap:7px}.sfw-reg-controls .tools input{height:33px;padding:6px 10px;border:1px solid #b6ccde;border-radius:6px;background:#fff}
+.sfw-reg-controls .btn{border-radius:6px;padding:7px 10px;font-size:11px}
+.sfw-reg-controls .tabs{border:0;margin:0;gap:4px;flex:none}.sfw-reg-controls .tab{border:1px solid #c5d8e7;border-radius:6px;padding:8px 11px;font-size:11px}
+.sfw-reg-info{display:flex;align-items:center;gap:12px;padding:0 14px 7px;background:#fff;min-height:30px}
+.sfw-reg-info .cloud-status{padding:4px 7px;margin:0;font-size:10px;border-radius:5px;background:#edf5fb}
+.sfw-reg-info .notice{padding:0;margin:0;min-height:0;font-size:10px;flex:1}
+.table-wrap{margin:0 14px 14px;max-height:calc(100vh - 248px);min-height:220px;overflow:auto;border:1px solid #c4d7e7;border-radius:7px;background:#fff}
+table{min-width:1220px}thead{position:sticky;top:0;z-index:2}th{background:#0b426d;font-size:11px}th button{padding:9px 7px}td{padding:7px 8px;font-size:11px;line-height:1.4}tbody tr:nth-child(even){background:#f5f9fc}tbody tr:hover{background:#eaf5fd}
+.type-badge{border-radius:4px;padding:3px 5px;font-size:9px;letter-spacing:.01em}.paid-cell{white-space:nowrap}
+.btn-small{font-size:10px;border-radius:5px;padding:5px 7px;margin:2px}
+.empty{padding:44px 20px!important;color:#57738a;font-size:13px}
+@media(max-width:1100px){.sfw-reg-controls{align-items:stretch;flex-direction:column}.sfw-reg-controls .tools,.sfw-reg-controls .tabs{width:100%}.sfw-reg-info{flex-wrap:wrap}.table-wrap{max-height:calc(100vh - 290px)}}
+@media(max-width:760px){body{padding:0}.wrap{border-radius:0;min-height:100dvh;border:0}.sfw-reg-head{padding:10px}.sfw-reg-head h2{font-size:15px}.sfw-reg-head p{font-size:9px}.sfw-reg-metrics{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;gap:5px}.sfw-reg-metrics>div{padding:6px}.sfw-reg-metrics b{font-size:13px}.sfw-reg-metrics small{font-size:9px}.sfw-reg-controls{padding:7px}.sfw-reg-controls .tabs{justify-content:stretch}.sfw-reg-controls .tab{flex:1;padding:7px}.sfw-reg-info{padding:3px 8px 7px}.table-wrap{max-height:none;overflow:visible;min-height:0;margin:0 7px 9px;border:0}table{min-width:0}thead{position:static}td{font-size:11px}tr{margin:0 0 7px}}
+
+.sfw-reg-payment-tag{display:inline-flex;align-items:center;justify-content:center;border:1px solid #edcc91;border-radius:5px;background:#fff7e7;color:#916423;padding:4px 6px;font-weight:750;font-size:10px;white-space:nowrap}
+.sfw-reg-payment-tag.is-paid{border-color:#a5d9b9;background:#e7f8ed;color:#14713e}
+.paid-date-text{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn-payment-link{background:#33587b}
+</style>
+
+<style id="sfw-register-inline-preview627">
+#sfw-inline-preview627{position:fixed;inset:0;background:#081d33c9;z-index:10060;display:flex;align-items:center;justify-content:center;padding:10px}
+#sfw-inline-preview627 .sfw-prev-window{display:flex;flex-direction:column;width:min(1100px,99vw);height:min(96dvh,1050px);background:#eef4fa;border:1px solid #afc7d9;border-radius:10px;overflow:hidden;box-shadow:0 15px 60px #0007}
+#sfw-inline-preview627 .sfw-prev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d3556;padding:8px 12px;color:#fff;font-weight:750;font-size:12px}
+#sfw-inline-preview627 .sfw-prev-top .btn{padding:7px 10px;background:#1d648b;color:#fff;border-color:#7fb0ce;font-size:11px}
+#sfw-inline-preview627 iframe{border:0;width:100%;flex:1;min-height:0;background:#eaf0f5}
+@media(max-width:680px){#sfw-inline-preview627{padding:0}#sfw-inline-preview627 .sfw-prev-window{height:100dvh;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="sfw-sheets-panel">
+  <header class="sfw-reg-head"><div class="sfw-reg-brand"><span class="sfw-reg-mark">SFW</span><div><h2>Quotation &amp; Invoice Sheets <small id="sfw-register-job-count">0 Jobs</small></h2><p>Saved records · Original quotation and invoice files preserved separately</p></div></div><button class="btn sfw-reg-close" onclick="closeSheets()">× Close</button></header>
+  <section class="sfw-reg-metrics" aria-label="Document summary"><div><small>All Jobs</small><b id="sfw-register-count-total">0</b></div><div><small>Quotations</small><b id="sfw-register-count-quotes">0</b></div><div><small>Invoices</small><b id="sfw-register-count-invoices">0</b></div><div><small>Paid Jobs</small><b id="sfw-register-count-paid">0</b></div><div><small>Pending Jobs</small><b id="sfw-register-count-pending">0</b></div></section>
+  <div class="sfw-reg-controls"><div class="tools"><input id="search" placeholder="Search RD, order date, subject, quotation / invoice number..." oninput="render()" aria-label="Search documents"><button class="btn" id="sfw-register-refresh" onclick="refreshSheets()">↻ Refresh / Cloud</button></div><div class="tabs"><button id="tab-all" class="tab active" onclick="setTab('ALL')">All Jobs</button><button id="tab-quotation" class="tab" onclick="setTab('QUOTATION')">Quotations</button><button id="tab-invoice" class="tab" onclick="setTab('INVOICE')">Invoices</button></div></div>
+  <div class="sfw-reg-info"><p id="cloud-info" class="cloud-status" role="status">☁ Browser records available immediately. Google Sheets refresh runs separately.</p><p id="notice" class="notice" role="status" aria-live="polite"></p></div>
+  <div class="table-wrap"><table><thead><tr>
+    <th>No.</th><th><button onclick="sortBy('date')">Date <span id="sort-date" class="sort-mark"></span></button></th>
+    <th><button onclick="sortBy('subject')">Subject <span id="sort-subject" class="sort-mark"></span></button></th>
+    <th><button onclick="sortBy('rdno')">Job No (RD No) <span id="sort-rdno" class="sort-mark"></span></button></th>
+    <th><button onclick="sortBy('qno')">Quotation / Invoice No <span id="sort-qno" class="sort-mark"></span></button></th>
+    <th><button onclick="sortBy('status')">Status <span id="sort-status" class="sort-mark"></span></button></th>
+    <th>Total Amount</th><th>Paid</th><th>Paid Date</th><th>Actions</th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<script src="assets/js/cloud/cloud-client.js?v=18"></script>
+<script>
+// Step 10: keep source-compatible local document storage and cloud endpoint.
+const SCRIPT_URL=""; // Runtime-configured SFGCloud only
+const DOCUMENTS_KEY='sfg_all_drafts', AUTO_KEY='sfg_auto_drafts_v1';
+const PAYMENT_KEY='sfg_document_payment_metadata_v1', DELETED_KEY='sfg_documents_hidden_v1';
+let docs=[],activeTab='ALL',sortKey='qno',sortDir='asc',busyKeys=new Set();
+let mainJobsSnapshot=null,mainJobsArrived=false;
+
+// The in-app register and its main editor must always read/write the same
+// local source store, including when an embedded browser partitions iframe storage.
+function registerStore(){
+ try{if(window.parent!==window && window.parent.location.origin===location.origin)return window.parent.localStorage;}catch(_){}
+ return localStorage;
+}
+function readJSON(key){try {const v=JSON.parse(registerStore().getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}}
+function writeJSON(key,value){registerStore().setItem(key,JSON.stringify(value))}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(v){if(!v)return '';const p=String(v).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:safe(v)}
+function typeOf(d){return String(d.docType||'QUOTATION').toUpperCase()==='INVOICE'?'INVOICE':'QUOTATION'}
+function total(d){let sub=0;[...(d.items||[]),...(d.mouldItems||[])].forEach(i=>sub+=(parseFloat(i.qty)||0)*(parseFloat(i.price)||0));const tax=d.fields?.['chk-show-tax']?.checked?(parseFloat(d.tax)||0):0;const advance=typeOf(d)==='INVOICE'?(parseFloat(d.fields?.['inv-advance-amount']?.value)||0):0;return sub+tax-advance}
+function getKey(d){return d.key || (String(d.rdno||'').trim()&&String(d.qno||'').trim()?`RD_${d.rdno}_NO_${d.qno}`:(String(d.rdno||'')+'_'+String(d.qno||'')))}
+function notice(message,type=''){const el=document.getElementById('notice');el.textContent=message||'';el.className='notice '+type}
+function remoteList(raw){return Array.isArray(raw)?raw:(raw?.drafts||raw?.data||raw?.records||raw?.items||[])}
+async function fetchRemote(){return window.SFGCloud?.enabled()?await window.SFGCloud.list():[];}
+// Step 62.6: render saved and auto-draft jobs immediately. Network must never
+// block the local register or make a populated register appear as 0 Jobs.
+function loadDocs(){
+  const payments=readJSON(PAYMENT_KEY);
+  // Embedded registers must consume the parent's canonical saved-job snapshot.
+  // An iframe's separate storage/registry is never proof that the main Job
+  // Tracker has 0 jobs. A 0-job snapshot from the parent *is* authoritative.
+  let visible=mainJobsArrived?mainJobsSnapshot:(window.SFWQuotationRegistry?.records?.()||[]);
+  // Only use direct parent access as a temporary fallback on a genuine same-origin
+  // browser; explicit postMessage below works even with partitioned frame storage.
+  if(!mainJobsArrived){try{
+    const main=window.parent!==window?window.parent:window.opener;
+    if(main&&!main.closed && main.location.origin===location.origin){
+      const parentJobs=main.SFWQuotationRegistry?.records?.();
+      if(Array.isArray(parentJobs))visible=parentJobs;
+    }
+  }catch(_){}}
+  docs=(Array.isArray(visible)?visible:[]).map(job=>{
+    const versions=job.variants||{};
+    const primary=versions.QUOTATION||versions.INVOICE;
+    if(!primary||!primary.data)return null;
+    const pay=Object.values(versions).map(v=>payments[v.key]||{});
+    const paid=pay.some(x=>x.paid===true)||Object.values(versions).some(v=>v.data?.paid===true);
+    const paidDate=pay.map(x=>x.paidDate).find(Boolean)||Object.values(versions).map(v=>v.data?.paidDate).find(Boolean)||'';
+    return {...primary.data,key:primary.key,isAuto:primary.isAuto,variants:versions,paid,paidDate};
+  }).filter(Boolean);
+  updateSummary();render();
+}
+function requestMainJobs(){
+ const main=window.parent!==window?window.parent:window.opener;
+ if(!main||main.closed)return;
+ try{main.postMessage({type:'SFW_REGISTER_REQUEST_DOCS'},location.origin)}
+ catch(error){console.warn('Register to main quotation sync:',error)}
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||(event.source!==window.parent&&event.source!==window.opener))return;
+ if(event.data?.type!=='SFW_REGISTER_DOCS_SNAPSHOT')return;
+ const jobs=event.data.jobs;
+ if(!Array.isArray(jobs))return;
+ mainJobsSnapshot=jobs;mainJobsArrived=true;
+ loadDocs();
+});
+function updateSummary(){
+  const count=document.getElementById('sfw-register-job-count');if(count)count.textContent=docs.length+' Jobs';
+  const total=document.getElementById('sfw-register-count-total');if(total)total.textContent=docs.length;
+  const quotes=document.getElementById('sfw-register-count-quotes');if(quotes)quotes.textContent=docs.filter(d=>d.variants?.QUOTATION).length;
+  const invoices=document.getElementById('sfw-register-count-invoices');if(invoices)invoices.textContent=docs.filter(d=>d.variants?.INVOICE).length;
+  const paid=document.getElementById('sfw-register-count-paid');if(paid)paid.textContent=docs.filter(d=>d.paid).length;
+  const incomplete=document.getElementById('sfw-register-count-pending');if(incomplete)incomplete.textContent=docs.filter(d=>!d.cdate&&!d.paid).length;
+}
+let cloudLoadRunning=false;
+function mergeCloudBatch(batch){
+  if(!Array.isArray(batch)||!batch.length)return 0;
+  const manual=readJSON(DOCUMENTS_KEY),deleted=readJSON(DELETED_KEY);
+  let merged=0;
+  for(const [i,entry] of batch.entries()){
+    const d=entry?.data&&typeof entry.data==='object'?entry.data:entry;
+    if(!d||(!d.rdno&&!d.qno))continue;
+    const key=String(entry?.key||getKey(d)||('cloud_'+i));
+    if(deleted[key])continue;
+    const old=manual[key];
+    if(!old || (Date.parse(d.savedAt||'')||0)>(Date.parse(old.savedAt||'')||0)){
+      manual[key]={...d};merged++;
+    }
+  }
+  if(merged)writeJSON(DOCUMENTS_KEY,manual);
+  return merged;
+}
+async function refreshCloud(initial=false){
+  if(cloudLoadRunning)return;
+  if(window.parent!==window){
+    requestMainJobs();
+    notice('Showing '+docs.length+' jobs from the main SFW saved-job register. Cloud updates are managed by the main app.','success');
+    return;
+  }
+  if(!window.SFGCloud?.enabled()){
+    if(!initial)notice('Showing '+docs.length+' browser jobs. Google Sheets is not configured on this device.','');
+    return;
+  }
+  cloudLoadRunning=true;
+  const refreshButton=document.getElementById('sfw-register-refresh');if(refreshButton)refreshButton.disabled=true;
+  notice('Showing '+docs.length+' browser jobs. Checking Google Sheets in the background…');
+  let count=0;
+  try{
+    await window.SFGCloud.list({pageSize:2,onBatch:async batch=>{
+      count+=batch.length;
+      mergeCloudBatch(batch);
+      loadDocs();
+      notice('Showing '+docs.length+' jobs · '+count+' cloud records checked…');
+    }});
+    loadDocs();notice('Up to date: '+docs.length+' jobs shown · '+count+' cloud records checked.','success');
+  }catch(e){
+    loadDocs();notice('Showing '+docs.length+' browser jobs. Cloud refresh unavailable: '+String(e.message||e),'error');
+  }finally{cloudLoadRunning=false;if(refreshButton)refreshButton.disabled=false}
+}
+function refreshSheets(){requestMainJobs();loadDocs();void refreshCloud(false)}
+function setTab(tab){activeTab=tab;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+(tab==='ALL'?'all':tab.toLowerCase())).classList.add('active');render()}
+function sortBy(key){if(sortKey===key)sortDir=sortDir==='asc'?'desc':'asc';else{sortKey=key;sortDir='asc'}render()}
+function compare(a,b){
+  let av,bv;
+  if(sortKey==='status'){av=a.cdate?'Complete':'Pending';bv=b.cdate?'Complete':'Pending'}
+  else {av=String(a[sortKey]||'');bv=String(b[sortKey]||'')}
+  const n=av.localeCompare(bv,undefined,{numeric:true,sensitivity:'base'});
+  return sortDir==='asc'?n:-n;
+}
+function td(label,html,css=''){const el=document.createElement('td');el.dataset.label=label;if(css)el.className=css;el.innerHTML=html;return el}
+function button(text,css,handler){const b=document.createElement('button');b.type='button';b.textContent=text;b.className='btn btn-small '+css;b.addEventListener('click',handler);return b}
+function render(){
+ const filter=String(document.getElementById('search').value||'').toLowerCase();const body=document.getElementById('rows');body.replaceChildren();
+ const list=docs.filter(d=>(activeTab==='ALL'||!!d.variants?.[activeTab])&&[d.date,d.subject,d.rdno,d.qno,typeOf(d)].join(' ').toLowerCase().includes(filter)).sort(compare);
+ ['date','subject','rdno','qno','status'].forEach(key=>{const el=document.getElementById('sort-'+key);if(el)el.textContent=sortKey===key?(sortDir==='asc'?'▲':'▼'):''});
+ if(!list.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="10" class="empty">No quotation / invoice sheets found.</td>';body.appendChild(tr);return}
+ list.forEach((d,i)=>{
+   const key=d.key,typ=typeOf(d),tr=document.createElement('tr');tr.className='file-row';
+   tr.appendChild(td('No.',String(i+1),'row-number'));
+   tr.appendChild(td('Date',fmt(d.date)));
+   tr.appendChild(td('Subject',safe(String(d.subject||'').substring(0,90))));
+   tr.appendChild(td('RD No',safe(d.rdno)));
+   tr.appendChild(td('Document No',(d.variants?.QUOTATION?'<span class="type-badge type-quotation">QUOTATION</span> ':'')+(d.variants?.INVOICE?'<span class="type-badge type-invoice">INVOICE</span> ':'')+safe(d.qno)));
+   tr.appendChild(td('Status',d.cdate?'Complete':'Pending',d.cdate?'status-complete':'status-pending'));
+   tr.appendChild(td('Total Amount','LKR '+total(d).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),'amount'));
+   // Protected confirmations belong to Main Workspace → Payment Details.
+   // Never permit this separate register to bypass the incomplete-job PIN and PAID seal workflow.
+   const paidCell=td('Paid',d.paid?'<span class="sfw-reg-payment-tag is-paid">✓ Paid</span>':'<span class="sfw-reg-payment-tag">Pending</span>','paid-cell');tr.append(paidCell);
+   const dateCell=td('Paid Date',d.paidDate?safe(fmt(d.paidDate)):'—','paid-date-text');tr.append(dateCell);
+   const actions=document.createElement('td');actions.className='actions';actions.dataset.label='Actions';
+   for(const subtype of ['QUOTATION','INVOICE']){const v=d.variants?.[subtype];if(!v)continue;const item={...v.data,key:v.key};
+      const label=d.variants.QUOTATION&&d.variants.INVOICE?(subtype==='QUOTATION'?'Quote':'Invoice'):'';
+      actions.append(button('Preview '+label,'btn-preview',()=>openSheet(item)),button('Edit '+label,'btn-edit',()=>editSheet(item)),button('Delete '+label,'btn-delete',()=>deleteSheet(item)));
+   }actions.append(button('Payment Details','btn-payment-link',()=>managePayment(d)));tr.append(actions);
+   body.appendChild(tr);
+ });
+}
+function managePayment(d){
+ // This Register is now an overlay in the Main SFW page.
+ // Never open an unrelated blank tab or try to modify paid status here.
+ try{
+   if(window.parent!==window&&window.parent.location.origin===location.origin){
+     window.parent.postMessage({type:'SFW_REGISTER_PAYMENT',rd:String(d.rdno||'')},location.origin);
+     return;
+   }
+   const main=window.opener;
+   if(main&&!main.closed&&main.location.origin===location.origin&&main.SFWOrderSheet?.openForRD){
+     main.focus();main.SFWOrderSheet.openForRD(d.rdno);return;
+   }
+ }catch(_){/* Fall through to guidance only. */}
+ notice('Open the main SFW app → WORKSPACE → Payment Details to confirm payments using the offline-password protection.','error');
+}
+function closeInlinePreview(){document.getElementById('sfw-inline-preview627')?.remove()}
+function openSheet(d){
+ closeInlinePreview();
+ const key=String(d.key||'');
+ if(!key){notice('This saved document has no key. Refresh the register.','error');return}
+ const overlay=document.createElement('div');overlay.id='sfw-inline-preview627';
+ overlay.innerHTML='<div class="sfw-prev-window" role="dialog" aria-modal="true" aria-label="A4 document preview"><header class="sfw-prev-top"><span id="sfw-prev-title627">SFW Quotation / Invoice · Read-only A4 Preview</span><div><button type="button" class="btn" id="sfw-prev-print627">Print A4</button> <button type="button" class="btn" id="sfw-prev-close627">× Close Preview</button></div></header><iframe id="sfw-prev-frame627" title="Read-only A4 quotation invoice preview"></iframe></div>';
+ document.body.append(overlay);
+ const iframe=overlay.querySelector('#sfw-prev-frame627');
+ overlay.querySelector('#sfw-prev-title627').textContent=`${typeOf(d)} ${d.qno||'—'} · RD ${d.rdno||'—'} · A4 Preview`;
+ overlay.querySelector('#sfw-prev-close627').onclick=closeInlinePreview;
+ overlay.querySelector('#sfw-prev-print627').onclick=()=>{try{iframe.contentWindow.print()}catch(e){notice('The A4 preview is not ready to print.','error')}};
+ iframe.src='index.html?view=sheet&key='+encodeURIComponent(key);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeInlinePreview()});
+}
+function editSheet(d){
+ // Preserve old Edit behavior; only Preview is an embedded A4 sheet.
+ window.open('index.html?edit=1&key='+encodeURIComponent(d.key),'_blank','noopener');
+}
+async function saveCloud(payload){
+  if(!window.SFGCloud?.enabled())return false;
+  const result=await window.SFGCloud.write(payload.action,payload.key,payload.data);
+  return !!result.ok;
+}
+async function updatePayment(key,change){
+ const d=docs.find(x=>x.key===key);if(!d||busyKeys.has(key))return;
+ const next={...d,...change},payments=readJSON(PAYMENT_KEY),saved=readJSON(DOCUMENTS_KEY),auto=readJSON(AUTO_KEY);
+ try{
+   // Store payment against both document keys, without replacing either original
+   // quotation or invoice body. Two files remain independent inside one job.
+   for(const variant of Object.values(d.variants||{})){
+      payments[variant.key]={paid:!!next.paid,paidDate:next.paidDate||''};
+      if(saved[variant.key])saved[variant.key]={...saved[variant.key],paid:!!next.paid,paidDate:next.paidDate||''};
+      if(auto[variant.key])auto[variant.key]={...auto[variant.key],paid:!!next.paid,paidDate:next.paidDate||''};
+   }
+   writeJSON(PAYMENT_KEY,payments);writeJSON(DOCUMENTS_KEY,saved);writeJSON(AUTO_KEY,auto);
+ }catch(e){notice('Cannot save payment information in browser storage.','error');render();return}
+ Object.assign(d,next);render();
+ busyKeys.add(key);notice('Paid details saved in this browser. Checking Google Sheets…');
+ let savedCloud=0;
+ for(const variant of Object.values(d.variants||{})){
+    if(saved[variant.key]){
+      try{if(await saveCloud({action:'save',key:variant.key,data:saved[variant.key]}))savedCloud++}catch(_){}
+    }
+ }
+ busyKeys.delete(key);render();
+ notice(savedCloud?'Payment updated in browser and '+savedCloud+' document(s) verified in Google Sheets.':'Payment updated in browser. Google Sheets save not verified.',savedCloud?'success':'error');
+}
+async function sfwRegisterDeleteConfirm(label){
+  return new Promise(resolve=>{
+    const mask=document.createElement('div');mask.className='sfw-register-warning-mask';
+    mask.innerHTML=`<section class="sfw-register-warning" role="dialog" aria-modal="true"><h3>Delete saved document?</h3><p id="sfw-register-warning-text"></p><div><button type="button" id="sfw-register-no">Cancel</button><button type="button" id="sfw-register-yes">Verify password</button></div></section>`;
+    mask.querySelector('#sfw-register-warning-text').textContent=label;
+    document.body.append(mask);
+    let finished=false;const done=v=>{if(finished)return;finished=true;mask.remove();resolve(v)};
+    mask.querySelector('#sfw-register-no').addEventListener('click',()=>done(false));
+    mask.querySelector('#sfw-register-yes').addEventListener('click',()=>done(true));
+    mask.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();done(false)}});
+    mask.querySelector('button').focus();
+  });
+}
+async function deleteSheet(d){
+ const message=`Delete ${typeOf(d)} ${d.qno||''} (RD ${d.rdno||''})?\n\nThis will remove the saved file from this browser and request Google Sheets deletion. Export a backup first.`;
+ if(!(await sfwRegisterDeleteConfirm(message)))return;
+ if(!(await window.SFWAuth?.authorizeDelete?.(message))){notice('Delete cancelled: offline password authorization is required.','error');return;}
+ const key=d.key;let saved=readJSON(DOCUMENTS_KEY),auto=readJSON(AUTO_KEY),payment=readJSON(PAYMENT_KEY),deleted=readJSON(DELETED_KEY);
+ delete saved[key];delete auto[key];delete payment[key];deleted[key]=new Date().toISOString();
+ try{writeJSON(DOCUMENTS_KEY,saved);writeJSON(AUTO_KEY,auto);writeJSON(PAYMENT_KEY,payment);writeJSON(DELETED_KEY,deleted);if(registerStore().getItem('sfg_current_draft_key')===key)registerStore().removeItem('sfg_current_draft_key')}
+ catch(e){notice('Could not delete from browser storage.','error');return}
+ docs=docs.filter(x=>x.key!==key);await loadDocs();
+ notice('Document deleted in this browser. Checking Google Sheets deletion…');
+ await saveCloud({action:'delete',key});
+ // Do not report an unverified deletion as permanent: the Apps Script backend is not bundled.
+ try{
+   const records=await fetchRemote();const remains=records.some((entry,i)=>{const data=entry?.data&&typeof entry.data==='object'?entry.data:entry;return (entry.key||getKey(data)||'remote_'+i)===key});
+   notice(remains?'Deleted in browser; the record still exists in Google Sheets. Delete it in the backend to remove it globally.':'Deleted in browser; record not present in the verified Google Sheets list.',remains?'error':'success');
+ }catch(e){notice('Deleted in browser. Google Sheets deletion could not be verified; update the Apps Script backend if needed.','error')}
+}
+function closeSheets(){closeInlinePreview();if(window.parent!==window){window.parent.postMessage({type:'SFW_REGISTER_CLOSE'},location.origin)}else if(window.opener){window.close()}else location.href='index.html'}
+function refreshCloudInfo(){const el=document.getElementById('cloud-info');if(el)el.textContent=window.SFGCloud?.enabled()?'☁ Cloud connection configured for this device. Refresh to synchronize.':'☁ Cloud: not configured. To access files on another device, connect Google Sheets in main editor → Settings.';}
+refreshCloudInfo();
+window.addEventListener('storage',event=>{if([DOCUMENTS_KEY,AUTO_KEY,PAYMENT_KEY,DELETED_KEY].includes(event.key))loadDocs()});
+loadDocs();requestMainJobs();
+// Fetch optional cloud data without delaying first local render.
+setTimeout(()=>{void refreshCloud(true)},50);
+// Recheck only local data: never start a 66-document cloud download every 15 seconds.
+setInterval(()=>{if(!document.activeElement?.matches('.paid-date,.paid-check')){requestMainJobs();loadDocs()}},15000);
+</script>
+<script defer src="assets/js/sfw-pwa.js?v=51"></script>
+</body>
+</html>
