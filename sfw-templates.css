@@ -1,0 +1,151 @@
+/* SFW Step 37 optional print themes. Original SFW template has no class and is IDENTICAL to Step 24. */
+
+/* Corporate Blue */
+.preview-container.sfw-template-t01{--sfw-t-accent:#20558b;--sfw-t-pale:#eaf3fd;--sfw-t-line:#b9c9da;}
+.preview-container.sfw-template-t01 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t01 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t01 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t01 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t01 .info-grid strong,.preview-container.sfw-template-t01 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t01 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Classic Ledger */
+.preview-container.sfw-template-t02{--sfw-t-accent:#3f4856;--sfw-t-pale:#f2f3f5;--sfw-t-line:#a4aab4;}
+.preview-container.sfw-template-t02 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t02 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t02 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t02 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t02 .info-grid strong,.preview-container.sfw-template-t02 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t02 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Teal Precision */
+.preview-container.sfw-template-t03{--sfw-t-accent:#08717e;--sfw-t-pale:#e7f6f6;--sfw-t-line:#9ecacb;}
+.preview-container.sfw-template-t03 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t03 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t03 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t03 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t03 .info-grid strong,.preview-container.sfw-template-t03 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t03 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Monochrome */
+.preview-container.sfw-template-t04{--sfw-t-accent:#222222;--sfw-t-pale:#f2f2f2;--sfw-t-line:#a3a3a3;}
+.preview-container.sfw-template-t04 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t04 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t04 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t04 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t04 .info-grid strong,.preview-container.sfw-template-t04 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t04 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Steel Grid */
+.preview-container.sfw-template-t05{--sfw-t-accent:#405a73;--sfw-t-pale:#edf2f7;--sfw-t-line:#9caec0;}
+.preview-container.sfw-template-t05 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t05 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t05 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t05 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t05 .info-grid strong,.preview-container.sfw-template-t05 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t05 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Heritage Navy */
+.preview-container.sfw-template-t06{--sfw-t-accent:#0b2b59;--sfw-t-pale:#eff3f9;--sfw-t-line:#a5b5cb;}
+.preview-container.sfw-template-t06 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t06 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t06 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t06 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t06 .info-grid strong,.preview-container.sfw-template-t06 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t06 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Warm Bronze */
+.preview-container.sfw-template-t07{--sfw-t-accent:#98632c;--sfw-t-pale:#fbf1e0;--sfw-t-line:#d0b68c;}
+.preview-container.sfw-template-t07 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t07 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t07 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t07 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t07 .info-grid strong,.preview-container.sfw-template-t07 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t07 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Modern Slate */
+.preview-container.sfw-template-t08{--sfw-t-accent:#59657b;--sfw-t-pale:#eff2f6;--sfw-t-line:#b5c0d1;}
+.preview-container.sfw-template-t08 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t08 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t08 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t08 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t08 .info-grid strong,.preview-container.sfw-template-t08 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t08 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Ruby Accent */
+.preview-container.sfw-template-t09{--sfw-t-accent:#87324b;--sfw-t-pale:#fbeff3;--sfw-t-line:#d9a9b8;}
+.preview-container.sfw-template-t09 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t09 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t09 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t09 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t09 .info-grid strong,.preview-container.sfw-template-t09 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t09 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* Executive Contrast */
+.preview-container.sfw-template-t10{--sfw-t-accent:#153854;--sfw-t-pale:#e5eff9;--sfw-t-line:#87a3bd;}
+.preview-container.sfw-template-t10 .subject-bar{background:var(--sfw-t-pale)!important;color:var(--sfw-t-accent)!important;border-left:5px solid var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t10 #quote-table th{background:var(--sfw-t-accent)!important;color:#fff!important;border-color:var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t10 .total-banner{background:var(--sfw-t-accent)!important;color:#fff!important;}
+.preview-container.sfw-template-t10 #out-table-body td{border-bottom:1px solid var(--sfw-t-line)!important;}
+.preview-container.sfw-template-t10 .info-grid strong,.preview-container.sfw-template-t10 .footer-terms-wrap strong{color:var(--sfw-t-accent)!important;}
+.preview-container.sfw-template-t10 .logo-number-details #out-logo-badge{color:var(--sfw-t-accent)!important;}
+
+/* 01 Corporate Blue: crisp white margin, controlled striped table */
+.preview-container.sfw-template-t01 .info-grid{padding:9px 10px!important;background:#f4f8fe!important;border:1px solid #d0e0f1!important;}
+.preview-container.sfw-template-t01 #out-table-body tr:nth-child(even) td{background:#f3f7fd!important;}
+.preview-container.sfw-template-t01 .subject-bar{letter-spacing:.025em!important;text-transform:uppercase!important;}
+/* 02 Classic Ledger: ruled manuscript/grid, classic typography */
+.preview-container.sfw-template-t02{font-family:Georgia,'Times New Roman',serif!important;}
+.preview-container.sfw-template-t02 .subject-bar{font-family:Georgia,serif!important;background:#fff!important;border-left:0!important;border-top:2px solid #485160!important;border-bottom:2px solid #485160!important;padding:7px 3px!important;}
+.preview-container.sfw-template-t02 #quote-table{border:1px solid #485160!important;}
+.preview-container.sfw-template-t02 #quote-table th{background:#f0f1f2!important;color:#323943!important;border:1px solid #b7bbc0!important;}
+.preview-container.sfw-template-t02 #out-table-body td{border:1px solid #b7bbc0!important;}
+.preview-container.sfw-template-t02 .total-banner{background:#fff!important;border:2px solid #485160!important;color:#323943!important;}
+/* 03 Teal Precision: high-contrast left rules, round-edged total */
+.preview-container.sfw-template-t03 .info-grid{border-left:4px solid #08717e!important;background:#f5fbfb!important;padding:8px!important;}
+.preview-container.sfw-template-t03 .subject-bar{border-radius:0 8px 8px 0!important;}
+.preview-container.sfw-template-t03 .total-banner{border-radius:7px!important;}
+.preview-container.sfw-template-t03 #out-table-body td{padding-top:8px!important;padding-bottom:8px!important;}
+/* 04 Monochrome: minimal, ink-saving, strong plain borders */
+.preview-container.sfw-template-t04{color:#151515!important;}
+.preview-container.sfw-template-t04 .info-grid{border-bottom:1px solid #333!important;padding-bottom:6px!important;}
+.preview-container.sfw-template-t04 .subject-bar{background:#fff!important;color:#171717!important;border-left:0!important;border-bottom:2px solid #222!important;padding-left:0!important;}
+.preview-container.sfw-template-t04 #quote-table th{background:#fff!important;color:#111!important;border-top:2px solid #222!important;border-bottom:2px solid #222!important;}
+.preview-container.sfw-template-t04 .total-banner{background:#fff!important;border-top:2px solid #222!important;border-bottom:2px solid #222!important;color:#111!important;}
+/* 05 Steel Grid: practical tabular ledger for manufacturing orders */
+.preview-container.sfw-template-t05 .info-grid{border:1px solid #98aebc!important;background:#f5f8fb!important;padding:8px!important;}
+.preview-container.sfw-template-t05 .subject-bar{background:#edf2f7!important;border:1px solid #aebfcf!important;padding:8px!important;}
+.preview-container.sfw-template-t05 #quote-table{border:1px solid #7d95a9!important;}
+.preview-container.sfw-template-t05 #quote-table th{border:1px solid #c6d4e1!important;}
+.preview-container.sfw-template-t05 #out-table-body td{border:1px solid #c6d4e1!important;padding-top:7px!important;padding-bottom:7px!important;}
+/* 06 Heritage Navy: editorial headings with elegant navy rules */
+.preview-container.sfw-template-t06 .info-grid{border-top:2px solid #0b2b59!important;border-bottom:1px solid #b5c6d6!important;padding:9px 0!important;}
+.preview-container.sfw-template-t06 .subject-bar{font-family:Georgia,serif!important;background:#fff!important;border-left:0!important;border-bottom:2px solid #0b2b59!important;font-size:18px!important;padding-left:0!important;}
+.preview-container.sfw-template-t06 #quote-table th{text-transform:uppercase!important;letter-spacing:.07em!important;}
+.preview-container.sfw-template-t06 .total-banner{border-radius:0!important;border-top:3px double #fff!important;}
+/* 07 Warm Bronze: soft professional warm accents without changing branding */
+.preview-container.sfw-template-t07 .info-grid{background:#fffaf2!important;border:1px solid #e9d6b9!important;padding:9px!important;}
+.preview-container.sfw-template-t07 #out-table-body tr:nth-child(odd) td{background:#fffaf3!important;}
+.preview-container.sfw-template-t07 .subject-bar{border-left:7px solid #98632c!important;border-radius:0!important;}
+.preview-container.sfw-template-t07 .total-banner{border-radius:5px!important;}
+/* 08 Modern Slate: cool horizontal structure, no heavy grid */
+.preview-container.sfw-template-t08 .info-grid{background:#f2f5f9!important;border:1px solid #d1dae5!important;border-radius:5px!important;padding:8px!important;}
+.preview-container.sfw-template-t08 .subject-bar{text-transform:uppercase!important;letter-spacing:.06em!important;}
+.preview-container.sfw-template-t08 #quote-table th{padding:10px 7px!important;}
+.preview-container.sfw-template-t08 #out-table-body tr:nth-child(even) td{background:#f6f8fa!important;}
+/* 09 Ruby Accent: distinctive burgundy invoice-compatible style */
+.preview-container.sfw-template-t09 .info-grid{border:1px solid #f1d5dc!important;background:#fff7f9!important;padding:9px!important;}
+.preview-container.sfw-template-t09 .subject-bar{border-left:5px solid #87324b!important;background:#fbedf2!important;}
+.preview-container.sfw-template-t09 .total-banner{border-left:6px solid #531b30!important;}
+.preview-container.sfw-template-t09 #out-table-body tr:nth-child(even) td{background:#fff7f9!important;}
+/* 10 Executive Contrast: clear section title, prominent final amount, compact rows */
+.preview-container.sfw-template-t10 .info-grid{border-left:4px solid #153854!important;border-right:1px solid #b1c6d8!important;background:#f1f6fb!important;padding:9px!important;}
+.preview-container.sfw-template-t10 .subject-bar{background:#153854!important;color:#fff!important;border-left:0!important;border-radius:0!important;padding:10px!important;}
+.preview-container.sfw-template-t10 #quote-table th{background:#e1ebf4!important;color:#173b5a!important;border-bottom:2px solid #153854!important;}
+.preview-container.sfw-template-t10 #out-table-body td{border-bottom:1px solid #a5bace!important;}
+.preview-container.sfw-template-t10 .total-banner{font-size:18px!important;padding:12px!important;border-radius:0!important;}
+/* Allow the old A4 / A5 Delivery Order print mechanisms to remain untouched. */
+@media print{
+ .preview-container[class*="sfw-template-"]{page-break-inside:avoid!important;break-inside:avoid!important;}
+ .preview-container[class*="sfw-template-"] #quote-table th,.preview-container[class*="sfw-template-"] .total-banner,.preview-container[class*="sfw-template-"] .subject-bar{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+}

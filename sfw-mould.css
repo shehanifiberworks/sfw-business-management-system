@@ -1,0 +1,53 @@
+/* Step 53 — mould rows: quotation/invoice priced items, never Delivery Orders. */
+@media screen {
+  .mould-pricing-box {
+    width:100%; min-width:0; box-sizing:border-box; background:#dce5ee;
+    border:1px solid #a9b9cb; border-radius:5px; margin:10px 0; padding:9px;
+    color:#173752; font:11px/1.3 Arial,sans-serif;
+  }
+  .sfw-mould-title {display:flex; flex-wrap:wrap; align-items:baseline;gap:6px;margin:0 0 7px;}
+  .sfw-mould-title strong {font-size:13px; color:#133d66;}
+  .sfw-mould-title span {font-size:9px; color:#49657b;}
+  .sfw-mould-items {display:flex;flex-direction:column;gap:5px;}
+  .mould-entry {background:#f8fafc;border:1px solid #b7c5d3;border-radius:4px;padding:6px;min-width:0;}
+  .mould-entry .sfw-mould-main {
+    display:grid;grid-template-columns:minmax(0,2.2fr) minmax(58px,.6fr) 65px 53px 60px minmax(77px,.9fr);
+    align-items:center; gap:5px;
+  }
+  .mould-entry input:not([type=checkbox]):not([type=radio]){
+    box-sizing:border-box; min-width:0; width:100%; height:29px; padding:3px 5px;
+    border:1px solid #bdccdb;border-radius:4px;background:#fff;color:#182f4a;font-size:11px;
+  }
+  .mould-entry label {display:flex;flex-direction:column;gap:2px;font-size:9px;font-weight:700;color:#254562;min-width:0;}
+  .mould-entry .sfw-mould-pick {display:flex;align-items:center;flex-direction:row;justify-content:center;gap:4px;}
+  .mould-entry .sfw-mould-sides {display:flex;align-items:center;gap:3px;justify-content:center;}
+  .mould-entry .sfw-mould-sides label{display:flex;flex-direction:row;align-items:center;gap:2px;font-size:10px;}
+  .mould-entry input[type=checkbox],.mould-entry input[type=radio]{accent-color:#0b4876;margin:0;}
+  .sfw-mould-actions{margin:7px 0 0;display:flex;gap:7px;}
+  .sfw-mould-actions button{padding:7px 12px;min-width:76px;}
+  body.sfw-workspace-dark .mould-pricing-box{background:#354354;color:#e5eef7;border-color:#59718a;}
+  body.sfw-workspace-dark .sfw-mould-title strong{color:#fff;}
+  body.sfw-workspace-dark .sfw-mould-title span{color:#c7d8e7;}
+  @media(max-width:1300px){
+    .mould-entry .sfw-mould-main{grid-template-columns:minmax(0,1.6fr) minmax(50px,.5fr) 57px 47px 50px 70px;gap:4px;}
+  }
+  @media(max-width:900px){
+    .mould-pricing-box{width:100%;max-width:100%;min-width:0;padding:7px;}
+    .mould-entry .sfw-mould-main{display:grid;grid-template-columns:minmax(0,1.25fr) 40px 50px 53px;gap:5px;}
+    .mould-entry .m-desc{grid-column:1/4;}
+    .mould-entry .sfw-mould-pick{grid-column:4;}
+    .mould-entry label:has(.m-size){grid-column:1;}
+    .mould-entry .sfw-mould-sides{grid-column:2;}
+    .mould-entry label:has(.m-qty){grid-column:3;}
+    .mould-entry label:has(.m-price){grid-column:4;}
+    .mould-entry .sfw-mould-main input{max-width:100%!important;}
+    .sfw-mould-title span{flex:1 1 100%;}
+  }
+}
+/* Mould section heading is part of the A4 table, but the editor panel is never printed. */
+.mould-pricing-box{page-break-inside:avoid;}
+.preview-container #out-table-body .sfw-mould-heading-row td{
+  background:#e8edf2!important;color:#213e59!important;font-size:10px!important;
+  text-align:left!important;padding:4px 8px!important;font-weight:bold!important;border-top:1px solid #a3b4c4!important;
+}
+@media print{.mould-pricing-box{display:none!important}}

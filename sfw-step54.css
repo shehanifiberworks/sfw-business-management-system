@@ -1,0 +1,7 @@
+/* Step 54 — payment input only in the editor, not printed sheet. */
+@media screen{
+ .sfw-advance-received-field{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 2px 8px;color:#244a6a;font:700 11px Segoe UI,Arial,sans-serif}
+ .sfw-advance-received-field input{width:110px;max-width:120px;min-height:27px;padding:3px 5px;border:1px solid #aabfd1;border-radius:5px;background:#fff;color:#1e4060}
+ .sfw-advance-received-field small{color:#637e95;font-size:9px;font-weight:500}
+}
+@media print{.sfw-advance-received-field{display:none!important}}
