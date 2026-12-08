@@ -392,8 +392,16 @@ function showTab(tab){
   document.querySelector(`#sfw-settings-tabs [data-tab="${id}"]`)?.classList.toggle('active',id===tab);
  }
  const footer=document.querySelector('#settings-modal .settings-footer');if(footer)footer.hidden=tab!=='standard';
+ // The login script loads asynchronously on the web to show the login promptly.
+ // Render Security on demand as well, so it cannot stay blank if the tab UI
+ // was built before window.SFWAuth became available.
+ if(tab==='security')window.SFWAuth?.renderSecuritySettings?.();
  if(tab==='stamps')window.SFWStampLibrary?.render?.();
 }
 const api=Object.freeze({apply,snapshot,restore,buildSettingsTabs,showTab,saveDesign,clearStatus,resetForNew,makePaidSeal:()=>genStatus('PAID',presets.PAID),setPaidSealFromPaymentDetails});window.SFWDesign=api;
+window.addEventListener('sfw-auth-ready',()=>{
+ const pane=$('sfw-settings-security');
+ if(pane && !pane.hidden)window.SFWAuth?.renderSecuritySettings?.();
+});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{buildSettingsTabs();apply();},{once:true});else{buildSettingsTabs();apply();}
 })();
